@@ -32,13 +32,12 @@ const canonicalRedirect =
 
 async function redirects() {
   if (!canonicalRedirect) return [];
+  const has = [{ type: "host" as const, value: "(?<sub>.+)\\.vercel\\.app" }];
+  // trailingSlash 사용: 페이지(/overview/)는 슬래시를 유지해 한 번에 최종 주소로 이동, 파일(/sitemap.xml)은 그대로.
   return [
-    {
-      source: "/:path*",
-      has: [{ type: "host" as const, value: "(?<sub>.+)\\.vercel\\.app" }],
-      destination: `${CANONICAL}/:path*`,
-      permanent: true,
-    },
+    { source: "/", has, destination: `${CANONICAL}/`, permanent: true },
+    { source: "/:path+/", has, destination: `${CANONICAL}/:path+/`, permanent: true },
+    { source: "/:path*", has, destination: `${CANONICAL}/:path*`, permanent: true },
   ];
 }
 
