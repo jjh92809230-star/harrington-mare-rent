@@ -58,7 +58,7 @@ HOMERUN, QUANT AI, ADFLOW 등 다른 프로젝트와 코드·배포·도메인�
 - `NEXT_PUBLIC_SITE_URL` 대표 도메인(https, www/non-www 중 하나로 통일) — 바꾸면 재배포
 - `NAVER_SITE_VERIFICATION` 서치어드바이저 HTML 태그 content 값
 - `GOOGLE_SITE_VERIFICATION` (선택)
-- `CANONICAL_REDIRECT=1` → *.vercel.app 요청을 대표 도메인으로 308 이동(도메인 HTTPS 정상 확인 후에만 설정)
+- `CANONICAL_REDIRECT` → *.vercel.app 요청을 대표 도메인으로 308 이동. Vercel Production에서는 기본 켜짐(코드), `0`이면 끔
 - Preview 배포(VERCEL_ENV=preview)는 X-Robots-Tag noindex 자동 적용
 
 ## 7. 배포
@@ -67,6 +67,7 @@ HOMERUN, QUANT AI, ADFLOW 등 다른 프로젝트와 코드·배포·도메인�
 - 임시 미리보기: GitHub Pages(`gh-pages` 브랜치, https://jjh92809230-star.github.io/harrington-mare-rent/), 반드시 noindex. 정식 도메인 정상 확인 후 종료(gh-pages 브랜치 삭제).
   빌드: `PREVIEW_EXPORT=1 PREVIEW_NOINDEX=1 PREVIEW_BASE_PATH=/harrington-mare-rent NEXT_PUBLIC_SITE_URL=https://jjh92809230-star.github.io/harrington-mare-rent npx next build` → `out/`(+`.nojekyll`)을 gh-pages에 푸시
 - 도메인: docs/DOMAIN_SETUP.md, 네이버: docs/NAVER_SEARCH_ADVISOR.md
+- DNS(호스팅케이알, 네임서버 ns1~4.hosting.co.kr 유지): `A @ 216.150.1.1`(사용자가 Vercel 화면에서 확인한 지정 IP). **76.76.21.21은 사용하지 않는다.** www는 Vercel 화면의 CNAME 값으로 추가 후 대표 주소로 308.
 
 ## 8. 작업 규칙
 - 사용자 승인 없이 도메인 결제는 진행하지 않는다.

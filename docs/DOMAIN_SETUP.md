@@ -2,54 +2,56 @@
 
 대표 주소: **https://harringtonmare-rent.kr/** (www 없는 주소)
 - `www.harringtonmare-rent.kr` → 대표 주소로 308 영구 이동(Vercel Domains 설정)
-- `*.vercel.app` 기본 주소 → 대표 주소로 308 영구 이동(코드: next.config.ts, 환경변수 `CANONICAL_REDIRECT=1`일 때만 동작)
+- `*.vercel.app` 기본 주소 → 대표 주소로 308 영구 이동(코드: next.config.ts)
+- 기존 ChatGPT 사이트(uam-harrington-mare-rent.jjh92809230.chatgpt.site)는 연결·리다이렉트하지 않는다.
 
-## 현재 DNS 상태 (2026-12-06, dns.google 조회)
-| 레코드 | 현재 값 | 비고 |
-|---|---|---|
-| NS | ns1~ns4.hosting.co.kr | 호스팅케이알 네임서버 사용 중 → 그대로 유지 |
-| @ A | 99.83.196.71, 75.2.85.42 | 호스팅케이알 기본(주차/포워딩) 값 → Vercel 값으로 교체 필요 |
-| www CNAME | harringtonmare-rent.kr. | Vercel 값으로 교체 |
-| MX / TXT / CAA / AAAA | 없음 | 삭제할 다른 서비스 레코드 없음 |
+> **A 레코드 값은 216.150.1.1** — 사용자가 Vercel 관리 화면(프로젝트 harrington-mare-rent → Settings → Domains)에서 직접 확인한 지정 IP.
+> 과거 문서의 76.76.21.21은 사용하지 않는다.
 
-## 1단계 — Vercel에 도메인 추가 (사용자 작업: Claude의 Vercel 커넥터가 이 프로젝트에 접근 권한 없음)
-1. https://vercel.com → 팀 bunyang-ai → 프로젝트 **harrington-mare-rent** → **Settings → Domains**
-2. **Add Domain** → `harringtonmare-rent.kr` 입력 → Environment: Production → 추천 옵션에서
-   "Add www.harringtonmare-rent.kr and redirect to harringtonmare-rent.kr"(www→루트 리다이렉트) 선택 → Add
-3. 화면에 표시되는 **DNS Records** 값을 확인(아래 기본값과 다르면 화면 값을 사용)
+## 사용자 완료 작업 (2026-12-06)
+- Vercel 프로젝트 harrington-mare-rent → Domains에 `harringtonmare-rent.kr` 추가
+- 호스팅케이알 DNS: `A  @  216.150.1.1  TTL 180`
+- 네임서버: 호스팅케이알 유지(ns1~ns4.hosting.co.kr), 파킹·포워딩 OFF
 
-## 2단계 — 호스팅케이알 DNS 설정 (사용자 작업)
-1. https://www.hosting.kr 로그인 → **나의 서비스 → 도메인 → harringtonmare-rent.kr → DNS 레코드 관리**(또는 "네임서버/DNS 설정")
-2. 도메인 포워딩/파킹이 켜져 있으면 **해제**(포워딩이 A 레코드를 덮어씀)
-3. 레코드 입력
+## DNS 확인 결과 (2026-12-06, Google·Cloudflare DoH)
+| 항목 | 결과 |
+|---|---|
+| NS (권한) | ns1~ns4.hosting.co.kr |
+| SOA | ns1.hosting.co.kr, serial 2, negative TTL 180 |
+| @ A | **216.150.1.1** (dns.google, cloudflare-dns.com 모두 동일 → 전파 완료) |
+| @ AAAA / CAA / MX / TXT | 없음 (CAA 없음 → 인증서 발급 제한 없음) |
+| www | **NXDOMAIN(레코드 없음)** → 아래 "www 추가" 필요 |
+
+## HTTP/HTTPS 확인 결과
+- `http://harringtonmare-rent.kr/` → 200, `server: Vercel`, 신규 사이트 HTML(title 일치), robots.txt·sitemap.xml 200
+- `/.well-known/acme-challenge/` → Vercel ACME 응답(인증서 발급 경로 정상)
+- `https://harringtonmare-rent.kr/` → 진행 상황은 PROGRESS.md 참고(발급 전에는 TLS 핸드셰이크 중 연결 종료)
+
+## www 추가 (사용자 작업)
+1. https://vercel.com/bunyang-ai/harrington-mare-rent/settings/domains
+   → **Add Domain** → `www.harringtonmare-rent.kr` → **Redirect to `harringtonmare-rent.kr`**, Status **308 Permanent Redirect** → Save
+2. Vercel이 표시하는 www용 **CNAME 값**을 확인(프로젝트별 값이 표시되면 그 값을 그대로 사용)
+3. https://www.hosting.kr → 도메인 관리 → harringtonmare-rent.kr → DNS(레코드) 관리 → 레코드 추가
 
    | 호스트 | 타입 | 값 | TTL |
    |---|---|---|---|
-   | @ (비워두기) | A | **76.76.21.21** (Vercel 화면 값 우선) | 600 |
-   | www | CNAME | **cname.vercel-dns.com.** (Vercel 화면 값 우선) | 600 |
+   | www | CNAME | Vercel 화면의 CNAME 값 (화면에 별도 값이 없으면 `cname.vercel-dns.com.`) | 180 |
 
-   - 기존 @ A 2개(99.83.196.71, 75.2.85.42)는 호스팅케이알 기본값이므로 위 값으로 **교체**
-   - 그 밖의 레코드(메일 등)가 새로 생겨 있다면 **삭제하지 않음**
-4. Vercel Domains 화면에서 두 도메인이 **Valid Configuration** 으로 바뀌고 SSL 발급 완료될 때까지 대기(수 분~최대 48시간, 보통 30분 이내)
+   - 기존 `@ A 216.150.1.1`은 그대로 둔다. 다른 레코드는 삭제하지 않는다.
 
-## 3단계 — Vercel 환경변수 (사용자 작업, Settings → Environment Variables, Production)
-| Key | Value |
-|---|---|
-| `NEXT_PUBLIC_SITE_URL` | `https://harringtonmare-rent.kr` (코드 기본값과 같음. 설정 생략 가능) |
-| `CANONICAL_REDIRECT` | `1` ← **도메인이 HTTPS로 정상 접속된 뒤에만** 추가 |
-| `NAVER_SITE_VERIFICATION` | 서치어드바이저에서 받은 content 값 |
+## vercel.app → 대표 도메인 308 (코드)
+- next.config.ts: Vercel Production 배포에서 Host가 `*.vercel.app`인 요청만 `https://harringtonmare-rent.kr/:path*`로 308.
+  대표 도메인 자체에는 적용되지 않음(무한 리다이렉트 없음). 끄려면 환경변수 `CANONICAL_REDIRECT=0`.
+- 대표 도메인 HTTPS 정상 확인 후에만 활성화한다.
 
-추가 후 **Deployments → 최신 배포 ⋯ → Redeploy**.
-
-## 4단계 — 검증 (Claude가 수행)
+## 검증 명령 (Claude 수행)
 ```bash
 curl -sI https://harringtonmare-rent.kr/                       # 200
-curl -sI https://www.harringtonmare-rent.kr/                   # 308 → https://harringtonmare-rent.kr/
 curl -sI http://harringtonmare-rent.kr/                        # 308 → https
-curl -sI https://harrington-mare-rent-1f4s.vercel.app/         # 308 → https://harringtonmare-rent.kr/ (CANONICAL_REDIRECT=1 후)
-BASE=https://harringtonmare-rent.kr EXPECT_INDEX=1 EXPECT_CANONICAL=https://harringtonmare-rent.kr npm test
+curl -sI https://www.harringtonmare-rent.kr/                   # 308 → https://harringtonmare-rent.kr/
+curl -sI https://harrington-mare-rent-1f4s.vercel.app/         # 308 → https://harringtonmare-rent.kr/
+NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt BASE=https://harringtonmare-rent.kr EXPECT_INDEX=1 EXPECT_CANONICAL=https://harringtonmare-rent.kr npm test
 ```
 
-## 5단계 — 정리
-- 정식 도메인 정상 확인 후 GitHub Pages 임시 미리보기 종료(gh-pages 브랜치 삭제 또는 저장소 Settings → Pages → Unpublish)
-- 기존 ChatGPT 사이트(uam-harrington-mare-rent.jjh92809230.chatgpt.site)는 연결·리다이렉트하지 않는다.
+## 정리
+- 대표 도메인 정상 확인 후 GitHub Pages 임시 미리보기 종료(gh-pages 브랜치 삭제).

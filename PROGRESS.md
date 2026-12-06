@@ -40,7 +40,7 @@
 
 ## 잔여 작업(사용자)
 1. Vercel → harrington-mare-rent → Settings → Domains: harringtonmare-rent.kr 추가(+ www 리다이렉트)
-2. 호스팅케이알 DNS: @ A 76.76.21.21, www CNAME cname.vercel-dns.com.(Vercel 화면 값 우선), 포워딩 해제
+2. (완료) 호스팅케이알 DNS: @ A 216.150.1.1(Vercel 화면 지정 IP), 포워딩·파킹 OFF / www CNAME은 Vercel 화면 값으로 추가 필요
 3. 도메인 HTTPS 정상 후 Vercel 환경변수 CANONICAL_REDIRECT=1 → Redeploy
 4. 네이버 서치어드바이저 등록 → NAVER_SITE_VERIFICATION 값 전달/설정 → 소유확인 → 사이트맵 제출 → 수집 요청
 ## 잔여 작업(Claude, 위 완료 후)
