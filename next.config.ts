@@ -23,9 +23,12 @@ const nextConfig: NextConfig = {
 };
 
 // 대표 도메인. Vercel 기본 주소(*.vercel.app)로 들어온 요청을 대표 도메인으로 영구(308) 이동한다.
-// 도메인 DNS·SSL이 정상 연결된 뒤에만 켠다: Vercel 환경변수 CANONICAL_REDIRECT=1 → 재배포.
+// 대표 도메인 DNS(A 216.150.1.1)·SSL 정상 확인 후 활성화(2026-12-06). Vercel Production 배포에서 기본 동작,
+// 환경변수 CANONICAL_REDIRECT=0 이면 끈다. Host가 *.vercel.app 인 요청에만 적용되므로 대표 도메인 자체는 영향 없음.
 const CANONICAL = (process.env.NEXT_PUBLIC_SITE_URL || "https://harringtonmare-rent.kr").replace(/\/+$/, "");
-const canonicalRedirect = process.env.CANONICAL_REDIRECT === "1";
+const canonicalRedirect =
+  process.env.CANONICAL_REDIRECT === "1" ||
+  (process.env.VERCEL_ENV === "production" && process.env.CANONICAL_REDIRECT !== "0");
 
 async function redirects() {
   if (!canonicalRedirect) return [];
