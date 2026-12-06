@@ -7,7 +7,7 @@ import { IMAGES, PHONE, PHONE_TEL, TALK_URL } from "@/lib/site";
 const path = "/reservation/";
 const title = "해링턴마레 민간임대 방문예약 | 관심고객 등록·상담 1555-2567";
 const description =
-  "우암 해링턴마레 민간임대 방문예약과 관심고객 등록. 고객명·연락처·방문 희망 일시를 남기면 담당자가 확인 후 연락드립니다. 대표번호 1555-2567, 문자·네이버 톡톡 상담.";
+  "우암 해링턴마레 민간임대 방문예약과 관심고객 등록. 고객명·연락처·희망 타입을 남기면 담당자가 확인 후 연락드립니다. 대표번호 1555-2567, 문자·네이버 톡톡 상담.";
 
 export const metadata = pageMetadata({ path, title, description });
 
@@ -37,7 +37,7 @@ export default function Reservation() {
             <div className="form-card" id="visit">
               <p className="eyebrow">HARRINGTON MARE</p>
               <h2>방문예약</h2>
-              <p>희망 일시를 정해 방문 상담을 받고 싶은 분</p>
+              <p>관심 있는 타입을 선택해 방문 상담을 받고 싶은 분</p>
               <LeadForm mode="visit" />
             </div>
           </div>
