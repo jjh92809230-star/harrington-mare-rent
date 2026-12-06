@@ -14,11 +14,6 @@ export function smsLink(body: string, ua: string) {
   return `${scheme}${SMS_NO}${sep}body=${encodeURIComponent(body)}`;
 }
 
-function kstToday() {
-  // 한국 시간 기준 오늘 날짜(YYYY-MM-DD)
-  return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
-}
-
 export default function LeadForm({ mode, idPrefix }: { mode: Mode; idPrefix?: string }) {
   const uid = useId();
   const id = idPrefix || uid;
@@ -41,7 +36,7 @@ export default function LeadForm({ mode, idPrefix }: { mode: Mode; idPrefix?: st
       `고객명: ${d.get("name")}`,
       `연락처: ${d.get("phone")}`,
     ];
-    if (visit) lines.push(`방문 희망일: ${d.get("date")}`, `방문 희망시간: ${d.get("time")}`);
+    if (visit) lines.push(`민간임대 타입: ${d.get("unitType")}`);
     else lines.push(`문의: ${d.get("interest")}`);
     lines.push("개인정보 수집·이용 동의: 예", "접수경로: harringtonmare-rent.kr");
     const href = smsLink(lines.join("\n"), navigator.userAgent);
@@ -57,24 +52,17 @@ export default function LeadForm({ mode, idPrefix }: { mode: Mode; idPrefix?: st
       </label>
       <label className="f">
         연락처
-        <input type="tel" name="phone" autoComplete="tel" inputMode="tel" required pattern="[0-9\- ]{9,14}" placeholder="010-0000-0000" />
+        <input type="tel" name="phone" autoComplete="tel" inputMode="tel" required pattern="[0-9 \-]{9,14}" placeholder="010-0000-0000" />
       </label>
       {visit ? (
-        <>
-          <label className="f">
-            방문 희망일
-            <input type="date" name="date" required min={kstToday()} />
-          </label>
-          <label className="f">
-            방문 희망시간
-            <select name="time" required defaultValue="">
-              <option value="" disabled>시간 선택</option>
-              <option>오전 10시~12시</option>
-              <option>오후 1시~3시</option>
-              <option>오후 3시~6시</option>
-            </select>
-          </label>
-        </>
+        <label className="f full">
+          민간임대 타입
+          <select name="unitType" required defaultValue="">
+            <option value="" disabled>타입 선택</option>
+            <option value="39타입">39타입</option>
+            <option value="49타입">49타입</option>
+          </select>
+        </label>
       ) : (
         <label className="f full">
           문의 항목
@@ -89,7 +77,7 @@ export default function LeadForm({ mode, idPrefix }: { mode: Mode; idPrefix?: st
       <label className="consent full">
         <input type="checkbox" name="consent" required />
         <span>
-          <b>[필수] 개인정보 수집·이용 동의</b> — 항목: 고객명·연락처{visit ? "·방문 희망일시" : "·문의 항목"} / 목적: 방문 상담 안내 / 보유: 상담 종료 후 지체 없이 파기.{" "}
+          <b>[필수] 개인정보 수집·이용 동의</b> — 항목: 고객명·연락처{visit ? "·선택한 민간임대 타입" : "·문의 항목"} / 목적: 방문 상담 안내 / 보유: 상담 종료 후 지체 없이 파기.{" "}
           <Link href="/privacy/">전문 보기</Link>
         </span>
       </label>
