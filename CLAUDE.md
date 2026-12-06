@@ -64,7 +64,7 @@ HOMERUN, QUANT AI, ADFLOW 등 다른 프로젝트와 코드·배포·도메인�
 ## 7. 배포
 - 정식 배포 대상: Vercel 독립 프로젝트 `harrington-mare-rent`(팀 bunyang-ai, 사용자가 생성), GitHub `main` 푸시 시 자동 배포. 다른 Vercel 프로젝트(ADFLOW·BUNYANG AI·QUANT AI 등)는 절대 변경하지 않는다.
 - Claude의 Vercel 커넥터는 이 프로젝트에 접근 권한이 없음(adflow-crm만 보임) → 배포는 git push로, 검증은 HTTP로 수행. 도메인 추가·환경변수는 사용자 작업.
-- 임시 미리보기: GitHub Pages(`gh-pages` 브랜치, https://jjh92809230-star.github.io/harrington-mare-rent/), 반드시 noindex. 정식 도메인 정상 확인 후 종료(gh-pages 브랜치 삭제).
+- 임시 미리보기: GitHub Pages(`gh-pages` 브랜치, https://jjh92809230-star.github.io/harrington-mare-rent/), 반드시 noindex. 2026-12-06 종료(gh-pages를 빈 사이트로 교체, 전 경로 404).
   빌드: `PREVIEW_EXPORT=1 PREVIEW_NOINDEX=1 PREVIEW_BASE_PATH=/harrington-mare-rent NEXT_PUBLIC_SITE_URL=https://jjh92809230-star.github.io/harrington-mare-rent npx next build` → `out/`(+`.nojekyll`)을 gh-pages에 푸시
 - 도메인: docs/DOMAIN_SETUP.md, 네이버: docs/NAVER_SEARCH_ADVISOR.md
 - DNS(호스팅케이알, 네임서버 ns1~4.hosting.co.kr 유지): `A @ 216.150.1.1`(사용자가 Vercel 화면에서 확인한 지정 IP). **76.76.21.21은 사용하지 않는다.** www는 Vercel 화면의 CNAME 값으로 추가 후 대표 주소로 308.

@@ -1,6 +1,6 @@
 # 네이버 서치어드바이저 등록 (사용자 네이버 로그인 필요)
 
-전제: https://harringtonmare-rent.kr/ 이 HTTPS로 정상 접속(docs/DOMAIN_SETUP.md 완료).
+전제 충족(2026-12-06): https://harringtonmare-rent.kr/ HTTPS 정상, robots·sitemap·canonical 검증 완료.
 
 ## 1. 사이트 등록·소유확인
 1. https://searchadvisor.naver.com/ → 우측 상단 **웹마스터 도구** → 로그인

@@ -23,9 +23,9 @@
 | www | **NXDOMAIN(레코드 없음)** → 아래 "www 추가" 필요 |
 
 ## HTTP/HTTPS 확인 결과
-- `http://harringtonmare-rent.kr/` → 200, `server: Vercel`, 신규 사이트 HTML(title 일치), robots.txt·sitemap.xml 200
+- (인증서 발급 전) `http://harringtonmare-rent.kr/` → 200, `server: Vercel`, 신규 사이트 HTML(title 일치), robots.txt·sitemap.xml 200
 - `/.well-known/acme-challenge/` → Vercel ACME 응답(인증서 발급 경로 정상)
-- `https://harringtonmare-rent.kr/` → 진행 상황은 PROGRESS.md 참고(발급 전에는 TLS 핸드셰이크 중 연결 종료)
+- `https://harringtonmare-rent.kr/` → 200, Let's Encrypt 인증서(CN=harringtonmare-rent.kr, 2026-12-06 ~ 2027-03-06, 자동 갱신), http → https 308
 
 ## www 추가 (사용자 작업)
 1. https://vercel.com/bunyang-ai/harrington-mare-rent/settings/domains
@@ -42,7 +42,7 @@
 ## vercel.app → 대표 도메인 308 (코드)
 - next.config.ts: Vercel Production 배포에서 Host가 `*.vercel.app`인 요청만 `https://harringtonmare-rent.kr/:path*`로 308.
   대표 도메인 자체에는 적용되지 않음(무한 리다이렉트 없음). 끄려면 환경변수 `CANONICAL_REDIRECT=0`.
-- 대표 도메인 HTTPS 정상 확인 후에만 활성화한다.
+- 2026-12-06 대표 도메인 HTTPS 정상 확인 후 활성화 완료(1f4s·기본 alias 모두 308 확인).
 
 ## 검증 명령 (Claude 수행)
 ```bash
@@ -54,4 +54,4 @@ NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt BASE=https://h
 ```
 
 ## 정리
-- 대표 도메인 정상 확인 후 GitHub Pages 임시 미리보기 종료(gh-pages 브랜치 삭제).
+- GitHub Pages 임시 미리보기 종료 완료(gh-pages 빈 사이트로 교체, 전 경로 404 확인).
