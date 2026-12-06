@@ -1,0 +1,26 @@
+User-Agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-Agent: Yeti
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-Agent: Googlebot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-Agent: Bingbot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-Agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+Sitemap: https://jjh92809230-star.github.io/harrington-mare-rent/sitemap.xml
