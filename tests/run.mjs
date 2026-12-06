@@ -6,7 +6,9 @@ const { chromium } = require("playwright"); // 전역 설치된 Playwright 사�
 import { mkdirSync } from "node:fs";
 
 const BASE = (process.env.BASE || "http://localhost:3100").replace(/\/$/, "");
-const SHOTS = "tests/output";
+const BASE_PATH = new URL(BASE).pathname.replace(/\/$/, ""); // 하위 경로 배포(예: GitHub Pages) 지원
+const rel = (p) => (BASE_PATH && p.startsWith(BASE_PATH) ? p.slice(BASE_PATH.length) || "/" : p);
+const SHOTS = process.env.SHOTS || "tests/output";
 mkdirSync(SHOTS, { recursive: true });
 const results = [];
 const ok = (name, pass, detail = "") => { results.push({ name, pass, detail }); console.log(`${pass ? "PASS" : "FAIL"}  ${name}${detail ? "  — " + detail : ""}`); };
@@ -21,7 +23,7 @@ for (const [p, type, must] of [["/robots.txt", "text/plain", ["User-Agent: Yeti"
   ok(`${p} contains required lines`, must.every((m) => t.includes(m)));
 }
 const sm = await (await fetch(BASE + "/sitemap.xml")).text();
-const sitemapUrls = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+const sitemapUrls = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => rel(new URL(m[1]).pathname));
 ok("sitemap has ≥ 9 URLs", sitemapUrls.length >= 9, String(sitemapUrls.length));
 const pages = [...new Set([...sitemapUrls, "/market-price/", "/privacy/"])];
 
@@ -70,7 +72,7 @@ for (const p of pages) {
   if (p === "/" || p === "/faq/") ok(`[${p}] FAQPage JSON-LD`, info.ld.includes("FAQPage"));
   if (p === "/faq/") ok(`[${p}] FAQ ≥ 10`, (await page.locator(".faq details").count()) >= 10);
   console.log(`      robots=${info.robots} indexable=${indexable}`);
-  for (const h of info.links) if (h.startsWith("/")) internal.add(h.split("#")[0]);
+  for (const h of info.links) if (h.startsWith("/")) internal.add(rel(h.split("#")[0]));
   // 상담 링크
   if (p === "/") {
     ok("tel:1555-2567 link", info.links.includes("tel:1555-2567"));

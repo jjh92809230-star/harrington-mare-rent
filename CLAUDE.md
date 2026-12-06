@@ -45,7 +45,14 @@ HOMERUN, QUANT AI, ADFLOW 등 다른 프로젝트와 코드·배포·도메인�
 - `GOOGLE_SITE_VERIFICATION` (선택)
 - `MOLIT_API_KEY` 공공데이터포털 키(빌드 시 실거래가 수집)
 
-## 7. 작업 규칙
+## 7. 배포
+- 정식 배포 대상: Vercel 독립 프로젝트 `harrington-mare-rent`(팀 bunyang-ai), GitHub `main` 브랜치 연동. 다른 Vercel 프로젝트(adflow-crm 등)에는 절대 배포하지 않는다.
+- 임시 미리보기: GitHub Pages(`gh-pages` 브랜치, https://jjh92809230-star.github.io/harrington-mare-rent/), 반드시 noindex.
+  빌드: `PREVIEW_EXPORT=1 PREVIEW_NOINDEX=1 PREVIEW_BASE_PATH=/harrington-mare-rent NEXT_PUBLIC_SITE_URL=https://jjh92809230-star.github.io/harrington-mare-rent npx next build` → `out/`(+`.nojekyll`)을 gh-pages에 푸시
+- 실거래가 API 연동은 사용자 지시로 보류 중.
+- 도메인: docs/DOMAIN_SETUP.md, 네이버: docs/NAVER_SEARCH_ADVISOR.md
+
+## 8. 작업 규칙
 - 사용자 승인 없이 도메인 결제는 진행하지 않는다.
 - 변경 후 `npm run build` → `npx next start -p 3100` → `BASE=http://localhost:3100 npm test` 통과 확인.
 - PROGRESS.md에 완료·미완료·테스트 결과·다음 작업을 갱신한다.

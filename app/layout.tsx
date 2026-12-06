@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { SITE_URL, SITE_NAME } from "@/lib/site";
+import { SITE_URL, SITE_NAME, asset } from "@/lib/site";
 import { BottomBar, Footer } from "@/components/ui";
 
 const naver = process.env.NAVER_SITE_VERIFICATION?.trim();
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: SITE_NAME,
   title: "해링턴마레 민간임대",
-  icons: { icon: "/favicon.svg" },
+  icons: { icon: asset("/favicon.svg") },
   formatDetection: { telephone: false },
   verification: {
     ...(google ? { google } : {}),

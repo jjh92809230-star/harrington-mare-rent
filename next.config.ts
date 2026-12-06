@@ -7,12 +7,21 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
 ];
 
+// PREVIEW_EXPORT=1 이면 정적 파일(out/)로 내보낸다(GitHub Pages 임시 미리보기용). Vercel 배포에는 영향 없음.
+const exportMode = process.env.PREVIEW_EXPORT === "1";
+const basePath = process.env.PREVIEW_BASE_PATH || "";
+
 const nextConfig: NextConfig = {
+  ...(exportMode ? { output: "export" as const } : {}),
+  ...(basePath ? { basePath } : {}),
   trailingSlash: true,
   poweredByHeader: false,
   reactStrictMode: true,
   images: { unoptimized: true }, // 이미지는 scripts/convert-images.mjs로 미리 WebP 변환
-  async headers() {
+  ...(exportMode ? {} : { headers }),
+};
+
+async function headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
       { source: "/images/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
@@ -20,7 +29,6 @@ const nextConfig: NextConfig = {
       { source: "/admin/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
       { source: "/api/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
     ];
-  },
-};
+}
 
 export default nextConfig;

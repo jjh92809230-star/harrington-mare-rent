@@ -1,5 +1,9 @@
 // 사이트 전역 상수. 연락처는 기존 홈페이지(uam-harrington-mare-rent)에서 확인한 값과 동일하게 유지한다.
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://harrington-mare-rent.vercel.app").replace(/\/+$/, "");
+export const BASE_PATH = process.env.PREVIEW_BASE_PATH || "";
+// 임시 미리보기(GitHub Pages 등)는 검색 색인 금지 → 중복 콘텐츠 방지
+export const PREVIEW_NOINDEX = process.env.PREVIEW_NOINDEX === "1";
+export const asset = (p: string) => BASE_PATH + p;
 export const SITE_NAME = "해링턴마레 민간임대 안내";
 export const PHONE = "1555-2567";
 export const PHONE_TEL = "tel:1555-2567";
@@ -12,24 +16,24 @@ export type Img = { src: string; srcSet: string; sizes: string; width: number; h
 
 export const IMAGES = {
   night: {
-    src: "/images/harrington-mare-night-view-1536.webp",
-    srcSet: "/images/harrington-mare-night-view-768.webp 768w, /images/harrington-mare-night-view-1536.webp 1536w",
+    src: asset("/images/harrington-mare-night-view-1536.webp"),
+    srcSet: [asset("/images/harrington-mare-night-view-768.webp") + " 768w", asset("/images/harrington-mare-night-view-1536.webp") + " 1536w"].join(", "),
     sizes: "100vw",
     width: 1536,
     height: 838,
     alt: "해링턴마레 단지와 부산 북항 일대 야경 투시도(참고용 CG)",
   },
   exterior: {
-    src: "/images/harrington-mare-exterior-750.webp",
-    srcSet: "/images/harrington-mare-exterior-750.webp 750w",
+    src: asset("/images/harrington-mare-exterior-750.webp"),
+    srcSet: [asset("/images/harrington-mare-exterior-750.webp") + " 750w"].join(", "),
     sizes: "(max-width: 960px) 100vw, 560px",
     width: 750,
     height: 500,
     alt: "해링턴마레 고층 동을 잇는 스카이 브릿지 외관 투시도(참고용 CG)",
   },
   aerial: {
-    src: "/images/harrington-mare-aerial-1200.webp",
-    srcSet: "/images/harrington-mare-aerial-768.webp 768w, /images/harrington-mare-aerial-1200.webp 1200w",
+    src: asset("/images/harrington-mare-aerial-1200.webp"),
+    srcSet: [asset("/images/harrington-mare-aerial-768.webp") + " 768w", asset("/images/harrington-mare-aerial-1200.webp") + " 1200w"].join(", "),
     sizes: "(max-width: 960px) 100vw, 560px",
     width: 1200,
     height: 674,
@@ -37,7 +41,7 @@ export const IMAGES = {
   },
 } satisfies Record<string, Img>;
 
-export const OG_IMAGE = { url: "/og-harrington-mare.jpg", width: 1200, height: 630, alt: "우암 해링턴마레 민간임대 단지 투시도(참고용 CG)" };
+export const OG_IMAGE = { url: asset("/og-harrington-mare.jpg"), width: 1200, height: 630, alt: "우암 해링턴마레 민간임대 단지 투시도(참고용 CG)" };
 
 export const NAV = [
   { href: "/overview/", label: "사업개요" },

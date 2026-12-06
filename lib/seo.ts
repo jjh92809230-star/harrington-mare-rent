@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { OG_IMAGE, SITE_NAME, SITE_URL, ADDRESS, BUILD_DATE, IMAGES } from "./site";
+import { OG_IMAGE, SITE_NAME, SITE_URL, ADDRESS, BUILD_DATE, IMAGES, BASE_PATH, PREVIEW_NOINDEX } from "./site";
 
 type PageMeta = { path: string; title: string; description: string; index?: boolean };
 
-export function pageMetadata({ path, title, description, index = true }: PageMeta): Metadata {
+export function pageMetadata({ path, title, description, index: wantIndex = true }: PageMeta): Metadata {
+  const index = wantIndex && !PREVIEW_NOINDEX;
   return {
     title: { absolute: title },
     description,
@@ -39,7 +40,7 @@ export function graphFor(opts: { path: string; title: string; description: strin
       description: opts.description,
       isPartOf: { "@id": SITE_URL + "/#website" },
       about: { "@id": SITE_URL + "/#complex" },
-      primaryImageOfPage: { "@type": "ImageObject", url: SITE_URL + IMAGES.night.src, width: IMAGES.night.width, height: IMAGES.night.height },
+      primaryImageOfPage: { "@type": "ImageObject", url: SITE_URL + IMAGES.night.src.slice(BASE_PATH.length), width: IMAGES.night.width, height: IMAGES.night.height },
       dateModified: BUILD_DATE,
       inLanguage: "ko-KR",
       ...(opts.crumbs ? { breadcrumb: { "@id": url + "#breadcrumb" } } : {}),
@@ -51,7 +52,7 @@ export function graphFor(opts: { path: string; title: string; description: strin
       alternateName: ["해링턴 마레", "우암 해링턴마레"],
       address: { "@type": "PostalAddress", addressCountry: "KR", addressRegion: "부산광역시", addressLocality: "남구", streetAddress: ADDRESS.replace("부산광역시 남구 ", "") },
       numberOfAccommodationUnits: 2205,
-      image: SITE_URL + IMAGES.aerial.src,
+      image: SITE_URL + IMAGES.aerial.src.slice(BASE_PATH.length),
     },
   ];
   if (opts.crumbs) {
