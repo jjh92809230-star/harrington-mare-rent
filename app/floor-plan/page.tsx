@@ -4,9 +4,9 @@ import { pageMetadata } from "@/lib/seo";
 import { IMAGES, pyeong } from "@/lib/site";
 
 const path = "/floor-plan/";
-const title = "해링턴마레 평면·면적 | 39·49타입 민간임대";
+const title = "해링턴마레 평면안내 | 39·49타입 민간임대 전용면적";
 const description =
-  "해링턴마레 민간임대 39타입(전용 37㎡, 148세대)·49타입(전용 48㎡, 74세대)의 평 환산, 전용·실사용 면적의 의미, 세대 비중과 평면 확인 체크리스트를 정리했습니다.";
+  "해링턴마레 민간임대 39타입(전용 37㎡, 148세대)·49타입(전용 48㎡, 74세대) 평면안내. 평 환산, 전용·실사용 면적 차이, 세대 비중과 평면 확인 체크리스트.";
 
 export const metadata = pageMetadata({ path, title, description });
 
@@ -20,8 +20,8 @@ export default function FloorPlan() {
       title={title}
       description={description}
       img={IMAGES.exterior}
-      crumbName="평면·면적"
-      heading={"평면·면적"}
+      crumbName="평면안내"
+      heading={"평면안내"}
       lead={"39타입 · 49타입 임대 세대"}
     >
       <section aria-labelledby="s-area">

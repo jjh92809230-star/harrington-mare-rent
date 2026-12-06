@@ -16,8 +16,8 @@ HOMERUN, QUANT AI, ADFLOW 등 다른 프로젝트와 코드·배포·도메인�
 - **확인되지 않은 정보, 허위 시세, 임대조건, 대출조건은 절대 임의로 생성하지 않는다.**
 - 모든 사실에는 출처를 붙인다(`lib/site.ts`의 `SOURCES`, 화면의 `<Src>`).
 - 임대보증금·월 임대료·대출 금리·한도·자격 소득비율은 공식 자료로 확인되기 전까지 게시하지 않는다.
-- 실거래가는 국토교통부 API 데이터(`data/market.json`)가 있을 때만 게시한다. 없으면 '준비 중' + noindex + 사이트맵 제외.
-- 키워드 과다 반복 금지. 대상 키워드: 해링턴마레 민간임대, 해링턴마레 임대, 우암 해링턴마레 민간임대, 우암 해링턴마레, 해링턴마레.
+- 실거래가·보증금·대출 페이지는 사용자 지시로 삭제했다(2026-12-06). 다시 만들지 않는다. 실거래가 API 연동도 중단.
+- 키워드 과다 반복 금지. 대상 키워드: 해링턴마레 민간임대, 해링턴마레 임대, 우암 해링턴마레 민간임대, 우암 해링턴마레, 해링턴마레, 부산 민간임대아파트.
 - 이미지(조감도·투시도)는 '참고용 CG'임을 alt/캡션에 표시한다.
 
 ## 3. 연락처 (기존 사이트에서 확인한 값, 임의 변경 금지)
@@ -33,15 +33,20 @@ HOMERUN, QUANT AI, ADFLOW 등 다른 프로젝트와 코드·배포·도메인�
 - 세부 페이지 H1: 짧은 제목(예: 사업개요) + 작은 키커 "해링턴마레"(H1 안에 키워드 유지). 분석 보고서식 문구 금지.
 - SEO Title(검색 결과용, 키워드 포함)과 화면 H1(짧고 직관적)은 분리 관리: title은 각 page.tsx의 `title`, H1은 `heading`.
 - 관심고객 등록(.btn-primary 골드)·방문예약(.btn-gold-outline/.btn-navy) 버튼을 가장 눈에 띄게.
-- 상담 바: 모바일은 하단 3분할 고정, PC는 우측 하단 세로 플로팅(첫 화면 버튼을 가리지 않음).
+- 상담 바: 모바일은 하단 3분할 고정, PC는 우측 하단 64px 아이콘형 세로 플로팅(본문·첫 화면 버튼을 가리지 않음).
+- 세부 페이지 상단 이미지는 낮게(PC 약 350px), H1 34~54px. 메인만 큰 비주얼.
+- 방문예약 양식: 고객명·연락처·방문 희망일·희망시간·개인정보 동의, 버튼 '방문예약 신청하기'. 문자 전송 전에는 절대 '완료'로 표시하지 않는다(‘아직 접수 전’ 안내).
 - 과장 광고 문구·확인되지 않은 임대조건 추가 금지.
 
 ## 4. 구조
-- `app/` 페이지(모두 정적 생성, JS 없이 본문 노출): `/`, `/overview/`, `/location/`, `/floor-plan/`, `/market-price/`, `/qualification/`, `/deposit-loan/`, `/contract-process/`, `/faq/`, `/reservation/`, `/privacy/`(noindex), 404(`not-found.tsx`)
+- 정식 주소: **https://harringtonmare-rent.kr/** (Vercel 기본 주소 https://harrington-mare-rent-1f4s.vercel.app/)
+- 메뉴(고정): 사업개요 `/overview/` · 입지환경 `/location/` · 평면안내 `/floor-plan/` · 자격조건 `/qualification/` · 계약·입주 `/contract-process/` · FAQ `/faq/` · 방문예약 `/reservation/`
+- `app/` 페이지(모두 정적 생성, JS 없이 본문 노출): 위 7개 + `/`(메인, 히어로 바로 아래 방문예약 양식 #home-visit) + `/privacy/`(noindex) + 404(`not-found.tsx`)
 - `app/robots.ts`, `app/sitemap.ts` → 실제 `/robots.txt`(text/plain), `/sitemap.xml`(application/xml)
 - `components/ui.tsx` 공통 UI, `components/PageShell.tsx` 페이지 틀, `components/LeadForm.tsx` 관심고객 등록·방문예약(유일한 클라이언트 컴포넌트)
 - `lib/site.ts` 상수·출처·이미지, `lib/seo.ts` 메타데이터·JSON-LD(WebSite, WebPage, ApartmentComplex, BreadcrumbList, FAQPage), `lib/faq.ts` FAQ(10개 이상 유지)
-- `scripts/convert-images.mjs` 원본(`assets-src/`) → WebP(`public/images/`), `scripts/fetch-molit.mjs` 실거래가 수집
+- `scripts/convert-images.mjs` 원본(`assets-src/`) → WebP(`public/images/`)
+- `public/fonts/pretendard/` 한글 웹폰트 Pretendard 1.3.9(OFL) 자체 호스팅(동적 서브셋)
 - `tests/run.mjs` 통합 테스트(Playwright)
 
 ## 5. SEO 규칙
@@ -53,17 +58,18 @@ HOMERUN, QUANT AI, ADFLOW 등 다른 프로젝트와 코드·배포·도메인�
 - `NEXT_PUBLIC_SITE_URL` 대표 도메인(https, www/non-www 중 하나로 통일) — 바꾸면 재배포
 - `NAVER_SITE_VERIFICATION` 서치어드바이저 HTML 태그 content 값
 - `GOOGLE_SITE_VERIFICATION` (선택)
-- `MOLIT_API_KEY` 공공데이터포털 키(빌드 시 실거래가 수집)
+- `CANONICAL_REDIRECT=1` → *.vercel.app 요청을 대표 도메인으로 308 이동(도메인 HTTPS 정상 확인 후에만 설정)
+- Preview 배포(VERCEL_ENV=preview)는 X-Robots-Tag noindex 자동 적용
 
 ## 7. 배포
-- 정식 배포 대상: Vercel 독립 프로젝트 `harrington-mare-rent`(팀 bunyang-ai), GitHub `main` 브랜치 연동. 다른 Vercel 프로젝트(adflow-crm 등)에는 절대 배포하지 않는다.
-- 임시 미리보기: GitHub Pages(`gh-pages` 브랜치, https://jjh92809230-star.github.io/harrington-mare-rent/), 반드시 noindex.
+- 정식 배포 대상: Vercel 독립 프로젝트 `harrington-mare-rent`(팀 bunyang-ai, 사용자가 생성), GitHub `main` 푸시 시 자동 배포. 다른 Vercel 프로젝트(ADFLOW·BUNYANG AI·QUANT AI 등)는 절대 변경하지 않는다.
+- Claude의 Vercel 커넥터는 이 프로젝트에 접근 권한이 없음(adflow-crm만 보임) → 배포는 git push로, 검증은 HTTP로 수행. 도메인 추가·환경변수는 사용자 작업.
+- 임시 미리보기: GitHub Pages(`gh-pages` 브랜치, https://jjh92809230-star.github.io/harrington-mare-rent/), 반드시 noindex. 정식 도메인 정상 확인 후 종료(gh-pages 브랜치 삭제).
   빌드: `PREVIEW_EXPORT=1 PREVIEW_NOINDEX=1 PREVIEW_BASE_PATH=/harrington-mare-rent NEXT_PUBLIC_SITE_URL=https://jjh92809230-star.github.io/harrington-mare-rent npx next build` → `out/`(+`.nojekyll`)을 gh-pages에 푸시
-- 실거래가 API 연동은 사용자 지시로 보류 중.
 - 도메인: docs/DOMAIN_SETUP.md, 네이버: docs/NAVER_SEARCH_ADVISOR.md
 
 ## 8. 작업 규칙
 - 사용자 승인 없이 도메인 결제는 진행하지 않는다.
-- 변경 후 `npm run build` → `npx next start -p 3100` → `BASE=http://localhost:3100 npm test` 통과 확인.
+- 변경 후 `npm run build` → `npx next start -p 3100` → `NODE_USE_ENV_PROXY=1 BASE=http://localhost:3100 EXPECT_INDEX=1 EXPECT_CANONICAL=https://harringtonmare-rent.kr npm test` 통과 확인. 운영 확인은 BASE를 운영 주소로.
 - PROGRESS.md에 완료·미완료·테스트 결과·다음 작업을 갱신한다.
 - 성능: 첫 화면 이미지 `fetchpriority=high`, 모든 img에 width/height(CLS 방지), WebP, 클라이언트 JS 최소화.

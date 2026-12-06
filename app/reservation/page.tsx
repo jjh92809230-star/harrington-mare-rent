@@ -5,9 +5,9 @@ import { pageMetadata } from "@/lib/seo";
 import { IMAGES, PHONE, PHONE_TEL, TALK_URL } from "@/lib/site";
 
 const path = "/reservation/";
-const title = "해링턴마레 민간임대 방문예약·관심고객 등록";
+const title = "해링턴마레 민간임대 방문예약 | 관심고객 등록·상담 1555-2567";
 const description =
-  "해링턴마레 민간임대 방문예약과 관심고객 등록. 이름·연락처·희망 일시를 남기면 모집 세대와 임대조건, 방문 일정을 안내해 드립니다. 대표번호 1555-2567, 네이버 톡톡 상담 가능.";
+  "우암 해링턴마레 민간임대 방문예약과 관심고객 등록. 고객명·연락처·방문 희망 일시를 남기면 담당자가 확인 후 연락드립니다. 대표번호 1555-2567, 문자·네이버 톡톡 상담.";
 
 export const metadata = pageMetadata({ path, title, description });
 
@@ -21,7 +21,6 @@ export default function Reservation() {
       crumbName="방문예약·관심고객 등록"
       heading={"방문예약·관심고객 등록"}
       lead={<>신청 후 상담을 통해 일정이 확정됩니다 · 대표번호 <a href={PHONE_TEL} style={{ color: "var(--gold)" }}>{PHONE}</a></>}
-      showRegisterCta={false}
     >
       <section aria-labelledby="s-forms">
         <div className="wrap">

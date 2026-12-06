@@ -3,22 +3,21 @@ import PageShell from "@/components/PageShell";
 import { FactsTable, Head2, Photo, Src } from "@/components/ui";
 import { HOME_FAQ } from "@/lib/faq";
 import { pageMetadata } from "@/lib/seo";
-import { IMAGES } from "@/lib/site";
+import { IMAGES, PHONE, PHONE_TEL } from "@/lib/site";
+import LeadForm from "@/components/LeadForm";
 
 const path = "/";
-const title = "해링턴마레 민간임대 | 부산 북항 우암 해링턴마레";
+const title = "해링턴마레 민간임대 | 우암 해링턴마레 임대아파트 방문예약";
 const description =
-  "부산 남구 우암동 해링턴마레 민간임대 222세대(39타입 148·49타입 74) 안내. 사업개요, 입지, 평면·면적, 자격조건, 보증금·대출, 계약·입주 절차와 관심고객 등록·방문예약을 확인하세요.";
+  "부산 남구 우암 해링턴마레 민간임대 안내. 2,205세대 대단지의 사업개요, 입지환경, 타입별 평면안내, 신청자격, 관심고객 등록 및 방문예약 상담.";
 
 export const metadata = pageMetadata({ path, title, description });
 
 const guides = [
   { href: "/overview/", t: "사업개요", d: "2,205세대 · 17개 동 · 최고 36층, 트리플 브릿지와 스카이 커뮤니티" },
   { href: "/location/", t: "입지환경", d: "북항과 맞닿은 우암동, 교통·생활·교육 환경" },
-  { href: "/floor-plan/", t: "평면·면적", d: "39타입 전용 37㎡ · 49타입 전용 48㎡" },
-  { href: "/market-price/", t: "실거래가", d: "우암동 주변 아파트 매매·전세 거래" },
+  { href: "/floor-plan/", t: "평면안내", d: "39타입 전용 37㎡ · 49타입 전용 48㎡" },
   { href: "/qualification/", t: "자격조건", d: "신청 전에 확인할 기준과 준비 서류" },
-  { href: "/deposit-loan/", t: "보증금·대출", d: "임대보증금 보증과 전세자금대출 기준" },
   { href: "/contract-process/", t: "계약·입주", d: "상담부터 계약, 입주, 전입신고까지" },
   { href: "/faq/", t: "자주 묻는 질문", d: "위치, 세대수, 면적, 입주 시기, 방문예약" },
 ];
@@ -35,6 +34,24 @@ export default function Home() {
       lead={"2,205세대 대단지 · 임대주택 222세대"}
       faq={HOME_FAQ}
     >
+      <section className="home-visit" id="home-visit" aria-labelledby="s-visit">
+        <div className="wrap home-visit-grid">
+          <div className="home-visit-copy">
+            <p className="eyebrow">HARRINGTON MARE</p>
+            <h2 id="s-visit">방문예약 신청</h2>
+            <p>고객명과 연락처, 방문 희망 일시를 남겨 주시면 담당자가 확인 후 연락드립니다.</p>
+            <ul className="home-visit-points">
+              <li>대표번호 <a href={PHONE_TEL}>{PHONE}</a></li>
+              <li>문자로 접수 · 일정은 담당자 확인 후 확정</li>
+              <li>관심고객 등록만 원하시면 <Link href="/reservation/#register">여기</Link></li>
+            </ul>
+          </div>
+          <div className="form-card home-form-card">
+            <LeadForm mode="visit" idPrefix="home-visit" />
+          </div>
+        </div>
+      </section>
+
       <section aria-labelledby="s-facts">
         <div className="wrap grid2">
           <div>

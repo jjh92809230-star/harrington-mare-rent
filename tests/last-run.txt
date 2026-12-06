@@ -1,3 +1,5 @@
+(node:3579) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
 PASS  /robots.txt 200  — 200
 PASS  /robots.txt content-type text/plain  — text/plain
 PASS  /robots.txt is not HTML
@@ -6,121 +8,136 @@ PASS  /sitemap.xml 200  — 200
 PASS  /sitemap.xml content-type application/xml  — application/xml
 PASS  /sitemap.xml is not HTML
 PASS  /sitemap.xml contains required lines
-PASS  sitemap has ≥ 9 URLs  — 9
+PASS  sitemap has exactly 8 URLs  — / /overview/ /location/ /floor-plan/ /qualification/ /contract-process/ /faq/ /reservation/
+PASS  sitemap excludes removed pages
+PASS  sitemap uses one host  — https://harringtonmare-rent.kr
+PASS  removed page /market-price/ → 404  — 404
+PASS  removed page /deposit-loan/ → 404  — 404
+      x-robots-tag=(none) hsts=max-age=63072000; includeSubDomains
+PASS  no X-Robots-Tag noindex
 PASS  404 status for unknown page  — 404
 PASS  404 page is noindex
 PASS  [/] 200
 PASS  [/] single H1 with 해링턴마레 (no JS)  — 해링턴마레민간임대
-PASS  [/] main text visible without JS  — 1870 chars
-PASS  [/] title/description  — 27/110
-PASS  [/] canonical  — https://harrington-mare-rent.vercel.app/
+PASS  [/] main text visible without JS  — 2037 chars
+PASS  [/] title/description  — 32/83
+PASS  [/] canonical  — https://harringtonmare-rent.kr/
 PASS  [/] OG + Twitter
 PASS  [/] JSON-LD WebSite/WebPage  — WebSite,WebPage,ApartmentComplex,FAQPage
 PASS  [/] all images have alt + size
 PASS  [/] FAQPage JSON-LD
       robots=index, follow indexable=true
+PASS  [/] indexable (no noindex)  — index, follow
+PASS  [/] canonical on https://harringtonmare-rent.kr  — https://harringtonmare-rent.kr/
+PASS  [/] no links to removed pages
+PASS  home: visit form rendered without JS
+PASS  home: form fields 고객명/연락처/희망일/희망시간/동의
+PASS  home: title as specified  — 해링턴마레 민간임대 | 우암 해링턴마레 임대아파트 방문예약
 PASS  tel:1555-2567 link
 PASS  sms:01092809230 link
 PASS  네이버 톡톡 link
 PASS  [/overview/] 200
 PASS  [/overview/] single H1 with 해링턴마레 (no JS)  — 해링턴마레사업개요
-PASS  [/overview/] main text visible without JS  — 1376 chars
-PASS  [/overview/] title/description  — 29/115
-PASS  [/overview/] canonical  — https://harrington-mare-rent.vercel.app/overview/
+PASS  [/overview/] main text visible without JS  — 1263 chars
+PASS  [/overview/] title/description  — 33/115
+PASS  [/overview/] canonical  — https://harringtonmare-rent.kr/overview/
 PASS  [/overview/] OG + Twitter
 PASS  [/overview/] JSON-LD WebSite/WebPage/Breadcrumb  — WebSite,WebPage,ApartmentComplex,BreadcrumbList
 PASS  [/overview/] all images have alt + size
       robots=index, follow indexable=true
+PASS  [/overview/] indexable (no noindex)  — index, follow
+PASS  [/overview/] canonical on https://harringtonmare-rent.kr  — https://harringtonmare-rent.kr/overview/
+PASS  [/overview/] no links to removed pages
 PASS  [/location/] 200
 PASS  [/location/] single H1 with 해링턴마레 (no JS)  — 해링턴마레입지환경
-PASS  [/location/] main text visible without JS  — 1926 chars
-PASS  [/location/] title/description  — 28/98
-PASS  [/location/] canonical  — https://harrington-mare-rent.vercel.app/location/
+PASS  [/location/] main text visible without JS  — 1813 chars
+PASS  [/location/] title/description  — 31/98
+PASS  [/location/] canonical  — https://harringtonmare-rent.kr/location/
 PASS  [/location/] OG + Twitter
 PASS  [/location/] JSON-LD WebSite/WebPage/Breadcrumb  — WebSite,WebPage,ApartmentComplex,BreadcrumbList
 PASS  [/location/] all images have alt + size
       robots=index, follow indexable=true
+PASS  [/location/] indexable (no noindex)  — index, follow
+PASS  [/location/] canonical on https://harringtonmare-rent.kr  — https://harringtonmare-rent.kr/location/
+PASS  [/location/] no links to removed pages
 PASS  [/floor-plan/] 200
-PASS  [/floor-plan/] single H1 with 해링턴마레 (no JS)  — 해링턴마레평면·면적
-PASS  [/floor-plan/] main text visible without JS  — 1581 chars
-PASS  [/floor-plan/] title/description  — 26/99
-PASS  [/floor-plan/] canonical  — https://harrington-mare-rent.vercel.app/floor-plan/
+PASS  [/floor-plan/] single H1 with 해링턴마레 (no JS)  — 해링턴마레평면안내
+PASS  [/floor-plan/] main text visible without JS  — 1467 chars
+PASS  [/floor-plan/] title/description  — 30/95
+PASS  [/floor-plan/] canonical  — https://harringtonmare-rent.kr/floor-plan/
 PASS  [/floor-plan/] OG + Twitter
 PASS  [/floor-plan/] JSON-LD WebSite/WebPage/Breadcrumb  — WebSite,WebPage,ApartmentComplex,BreadcrumbList
 PASS  [/floor-plan/] all images have alt + size
       robots=index, follow indexable=true
+PASS  [/floor-plan/] indexable (no noindex)  — index, follow
+PASS  [/floor-plan/] canonical on https://harringtonmare-rent.kr  — https://harringtonmare-rent.kr/floor-plan/
+PASS  [/floor-plan/] no links to removed pages
 PASS  [/qualification/] 200
 PASS  [/qualification/] single H1 with 해링턴마레 (no JS)  — 해링턴마레자격조건
-PASS  [/qualification/] main text visible without JS  — 1423 chars
+PASS  [/qualification/] main text visible without JS  — 1310 chars
 PASS  [/qualification/] title/description  — 27/90
-PASS  [/qualification/] canonical  — https://harrington-mare-rent.vercel.app/qualification/
+PASS  [/qualification/] canonical  — https://harringtonmare-rent.kr/qualification/
 PASS  [/qualification/] OG + Twitter
 PASS  [/qualification/] JSON-LD WebSite/WebPage/Breadcrumb  — WebSite,WebPage,ApartmentComplex,BreadcrumbList
 PASS  [/qualification/] all images have alt + size
       robots=index, follow indexable=true
-PASS  [/deposit-loan/] 200
-PASS  [/deposit-loan/] single H1 with 해링턴마레 (no JS)  — 해링턴마레보증금·대출
-PASS  [/deposit-loan/] main text visible without JS  — 1856 chars
-PASS  [/deposit-loan/] title/description  — 24/85
-PASS  [/deposit-loan/] canonical  — https://harrington-mare-rent.vercel.app/deposit-loan/
-PASS  [/deposit-loan/] OG + Twitter
-PASS  [/deposit-loan/] JSON-LD WebSite/WebPage/Breadcrumb  — WebSite,WebPage,ApartmentComplex,BreadcrumbList
-PASS  [/deposit-loan/] all images have alt + size
-      robots=index, follow indexable=true
+PASS  [/qualification/] indexable (no noindex)  — index, follow
+PASS  [/qualification/] canonical on https://harringtonmare-rent.kr  — https://harringtonmare-rent.kr/qualification/
+PASS  [/qualification/] no links to removed pages
 PASS  [/contract-process/] 200
 PASS  [/contract-process/] single H1 with 해링턴마레 (no JS)  — 해링턴마레계약·입주
-PASS  [/contract-process/] main text visible without JS  — 1196 chars
-PASS  [/contract-process/] title/description  — 19/96
-PASS  [/contract-process/] canonical  — https://harrington-mare-rent.vercel.app/contract-process/
+PASS  [/contract-process/] main text visible without JS  — 1083 chars
+PASS  [/contract-process/] title/description  — 31/96
+PASS  [/contract-process/] canonical  — https://harringtonmare-rent.kr/contract-process/
 PASS  [/contract-process/] OG + Twitter
 PASS  [/contract-process/] JSON-LD WebSite/WebPage/Breadcrumb  — WebSite,WebPage,ApartmentComplex,BreadcrumbList
 PASS  [/contract-process/] all images have alt + size
       robots=index, follow indexable=true
+PASS  [/contract-process/] indexable (no noindex)  — index, follow
+PASS  [/contract-process/] canonical on https://harringtonmare-rent.kr  — https://harringtonmare-rent.kr/contract-process/
+PASS  [/contract-process/] no links to removed pages
 PASS  [/faq/] 200
 PASS  [/faq/] single H1 with 해링턴마레 (no JS)  — 해링턴마레자주 묻는 질문
-PASS  [/faq/] main text visible without JS  — 961 chars
-PASS  [/faq/] title/description  — 19/103
-PASS  [/faq/] canonical  — https://harrington-mare-rent.vercel.app/faq/
+PASS  [/faq/] main text visible without JS  — 848 chars
+PASS  [/faq/] title/description  — 31/93
+PASS  [/faq/] canonical  — https://harringtonmare-rent.kr/faq/
 PASS  [/faq/] OG + Twitter
 PASS  [/faq/] JSON-LD WebSite/WebPage/Breadcrumb  — WebSite,WebPage,ApartmentComplex,BreadcrumbList,FAQPage
 PASS  [/faq/] all images have alt + size
 PASS  [/faq/] FAQPage JSON-LD
 PASS  [/faq/] FAQ ≥ 10
       robots=index, follow indexable=true
+PASS  [/faq/] indexable (no noindex)  — index, follow
+PASS  [/faq/] canonical on https://harringtonmare-rent.kr  — https://harringtonmare-rent.kr/faq/
+PASS  [/faq/] no links to removed pages
 PASS  [/reservation/] 200
 PASS  [/reservation/] single H1 with 해링턴마레 (no JS)  — 해링턴마레방문예약·관심고객 등록
-PASS  [/reservation/] main text visible without JS  — 1145 chars
-PASS  [/reservation/] title/description  — 23/103
-PASS  [/reservation/] canonical  — https://harrington-mare-rent.vercel.app/reservation/
+PASS  [/reservation/] main text visible without JS  — 1016 chars
+PASS  [/reservation/] title/description  — 38/98
+PASS  [/reservation/] canonical  — https://harringtonmare-rent.kr/reservation/
 PASS  [/reservation/] OG + Twitter
 PASS  [/reservation/] JSON-LD WebSite/WebPage/Breadcrumb  — WebSite,WebPage,ApartmentComplex,BreadcrumbList
 PASS  [/reservation/] all images have alt + size
       robots=index, follow indexable=true
-PASS  [/market-price/] 200
-PASS  [/market-price/] single H1 with 해링턴마레 (no JS)  — 해링턴마레실거래가
-PASS  [/market-price/] main text visible without JS  — 1084 chars
-PASS  [/market-price/] title/description  — 29/79
-PASS  [/market-price/] canonical  — https://harrington-mare-rent.vercel.app/market-price/
-PASS  [/market-price/] OG + Twitter
-PASS  [/market-price/] JSON-LD WebSite/WebPage/Breadcrumb  — WebSite,WebPage,ApartmentComplex,BreadcrumbList
-PASS  [/market-price/] all images have alt + size
-      robots=noindex, follow indexable=false
+PASS  [/reservation/] indexable (no noindex)  — index, follow
+PASS  [/reservation/] canonical on https://harringtonmare-rent.kr  — https://harringtonmare-rent.kr/reservation/
+PASS  [/reservation/] no links to removed pages
 PASS  [/privacy/] 200
 PASS  [/privacy/] single H1 with 해링턴마레 (no JS)  — 해링턴마레 민간임대 개인정보 처리방침
-PASS  [/privacy/] main text visible without JS  — 486 chars
+PASS  [/privacy/] main text visible without JS  — 685 chars
 PASS  [/privacy/] title/description  — 25/50
-PASS  [/privacy/] canonical  — https://harrington-mare-rent.vercel.app/privacy/
+PASS  [/privacy/] canonical  — https://harringtonmare-rent.kr/privacy/
 PASS  [/privacy/] OG + Twitter
 PASS  [/privacy/] JSON-LD WebSite/WebPage/Breadcrumb  — WebSite,WebPage,ApartmentComplex,BreadcrumbList
 PASS  [/privacy/] all images have alt + size
       robots=noindex, follow indexable=false
+PASS  [/privacy/] canonical on https://harringtonmare-rent.kr  — https://harringtonmare-rent.kr/privacy/
+PASS  [/privacy/] no links to removed pages
 PASS  link /  — 200
 PASS  link /overview/  — 200
 PASS  link /location/  — 200
 PASS  link /floor-plan/  — 200
-PASS  link /market-price/  — 200
 PASS  link /qualification/  — 200
-PASS  link /deposit-loan/  — 200
 PASS  link /contract-process/  — 200
 PASS  link /faq/  — 200
 PASS  link /reservation/  — 200
@@ -147,9 +164,6 @@ PASS  [mobile /floor-plan/] fixed bottom bar
 PASS  [mobile /qualification/] no horizontal overflow  — 390/390
 PASS  [mobile /qualification/] CLS < 0.1  — 0.0000
 PASS  [mobile /qualification/] fixed bottom bar
-PASS  [mobile /deposit-loan/] no horizontal overflow  — 390/390
-PASS  [mobile /deposit-loan/] CLS < 0.1  — 0.0000
-PASS  [mobile /deposit-loan/] fixed bottom bar
 PASS  [mobile /contract-process/] no horizontal overflow  — 390/390
 PASS  [mobile /contract-process/] CLS < 0.1  — 0.0000
 PASS  [mobile /contract-process/] fixed bottom bar
@@ -159,9 +173,6 @@ PASS  [mobile /faq/] fixed bottom bar
 PASS  [mobile /reservation/] no horizontal overflow  — 390/390
 PASS  [mobile /reservation/] CLS < 0.1  — 0.0000
 PASS  [mobile /reservation/] fixed bottom bar
-PASS  [mobile /market-price/] no horizontal overflow  — 390/390
-PASS  [mobile /market-price/] CLS < 0.1  — 0.0000
-PASS  [mobile /market-price/] fixed bottom bar
 PASS  [mobile /privacy/] no horizontal overflow  — 390/390
 PASS  [mobile /privacy/] CLS < 0.1  — 0.0000
 PASS  [mobile /privacy/] fixed bottom bar
@@ -170,41 +181,59 @@ PASS  [mobile] form blocks submit without consent
 PASS  [mobile] register form builds SMS link  — sms:01092809230&body=%5B%ED%95%B4%EB%A7%
 PASS  [mobile] visit form builds SMS link with date  — sms:01092809230&body=%5B%ED%95%B4%EB%A7%
 PASS  [pc /] no horizontal overflow  — 1440/1440
-PASS  [pc /] CLS < 0.1  — 0.0000
+PASS  [pc /] CLS < 0.1  — 0.0049
 PASS  [pc /] fixed bottom bar
 PASS  [pc /overview/] no horizontal overflow  — 1440/1440
-PASS  [pc /overview/] CLS < 0.1  — 0.0000
+PASS  [pc /overview/] CLS < 0.1  — 0.0004
 PASS  [pc /overview/] fixed bottom bar
 PASS  [pc /location/] no horizontal overflow  — 1440/1440
-PASS  [pc /location/] CLS < 0.1  — 0.0000
+PASS  [pc /location/] CLS < 0.1  — 0.0008
 PASS  [pc /location/] fixed bottom bar
 PASS  [pc /floor-plan/] no horizontal overflow  — 1440/1440
-PASS  [pc /floor-plan/] CLS < 0.1  — 0.0000
+PASS  [pc /floor-plan/] CLS < 0.1  — 0.0102
 PASS  [pc /floor-plan/] fixed bottom bar
 PASS  [pc /qualification/] no horizontal overflow  — 1440/1440
-PASS  [pc /qualification/] CLS < 0.1  — 0.0000
+PASS  [pc /qualification/] CLS < 0.1  — 0.0001
 PASS  [pc /qualification/] fixed bottom bar
-PASS  [pc /deposit-loan/] no horizontal overflow  — 1440/1440
-PASS  [pc /deposit-loan/] CLS < 0.1  — 0.0000
-PASS  [pc /deposit-loan/] fixed bottom bar
 PASS  [pc /contract-process/] no horizontal overflow  — 1440/1440
-PASS  [pc /contract-process/] CLS < 0.1  — 0.0000
+PASS  [pc /contract-process/] CLS < 0.1  — 0.0004
 PASS  [pc /contract-process/] fixed bottom bar
 PASS  [pc /faq/] no horizontal overflow  — 1440/1440
-PASS  [pc /faq/] CLS < 0.1  — 0.0000
+PASS  [pc /faq/] CLS < 0.1  — 0.0001
 PASS  [pc /faq/] fixed bottom bar
 PASS  [pc /reservation/] no horizontal overflow  — 1440/1440
 PASS  [pc /reservation/] CLS < 0.1  — 0.0000
 PASS  [pc /reservation/] fixed bottom bar
-PASS  [pc /market-price/] no horizontal overflow  — 1440/1440
-PASS  [pc /market-price/] CLS < 0.1  — 0.0000
-PASS  [pc /market-price/] fixed bottom bar
 PASS  [pc /privacy/] no horizontal overflow  — 1440/1440
-PASS  [pc /privacy/] CLS < 0.1  — 0.0000
+PASS  [pc /privacy/] CLS < 0.1  — 0.0056
 PASS  [pc /privacy/] fixed bottom bar
 PASS  [pc] form blocks submit without consent
 PASS  [pc] register form builds SMS link  — sms:01092809230?body=%5B%ED%95%B4%EB%A7%
 PASS  [pc] visit form builds SMS link with date  — sms:01092809230?body=%5B%ED%95%B4%EB%A7%
+PASS  [home mobile] form directly after hero  — 1195
+PASS  [home mobile] blocks submit without consent
+PASS  [home mobile] SMS link to 01092809230 with date
+PASS  [home mobile] status does not claim completion  — 아직 접수 전입니다. 열린 문자앱에서 전송을 눌러야 신청이 접수됩니다. 
+PASS  [home mobile] input font ≥ 16px (no iOS zoom)  — 16
+PASS  [pc 1024] 대표번호 fully visible
+PASS  [pc 1024] menu not overlapping 대표번호  — menu collapsed
+PASS  [pc 1024] no horizontal scroll  — 1024/1024
+PASS  [pc 1180] 대표번호 fully visible
+PASS  [pc 1180] menu not overlapping 대표번호  — menu collapsed
+PASS  [pc 1180] no horizontal scroll  — 1180/1180
+PASS  [pc 1280] 대표번호 fully visible
+PASS  [pc 1280] menu not overlapping 대표번호  — menu shown
+PASS  [pc 1280] no horizontal scroll  — 1280/1280
+PASS  [pc 1366] 대표번호 fully visible
+PASS  [pc 1366] menu not overlapping 대표번호  — menu shown
+PASS  [pc 1366] no horizontal scroll  — 1366/1366
+PASS  [pc 1440] 대표번호 fully visible
+PASS  [pc 1440] menu not overlapping 대표번호  — menu shown
+PASS  [pc 1440] no horizontal scroll  — 1440/1440
+PASS  Korean web font (Pretendard) loaded  — "Pretendard Variable"
+PASS  [pc 1920] 대표번호 fully visible
+PASS  [pc 1920] menu not overlapping 대표번호  — menu shown
+PASS  [pc 1920] no horizontal scroll  — 1920/1920
 PASS  [android] SMS link uses smsto:  — smsto:01092809230?body=%5B%ED%
 
-197/197 passed
+225/225 passed

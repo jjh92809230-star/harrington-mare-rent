@@ -4,11 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/fetch-molit.mjs && next build",
+    "build": "next build",
     "start": "next start",
     "lint": "tsc --noEmit",
     "images": "node scripts/convert-images.mjs",
-    "fetch:market": "node scripts/fetch-molit.mjs",
     "test": "node tests/run.mjs"
   },
   "dependencies": {

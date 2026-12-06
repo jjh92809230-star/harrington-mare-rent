@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 import { IMAGES } from "@/lib/site";
 
 const path = "/overview/";
-const title = "해링턴마레 사업개요 | 우암 해링턴마레 2,205세대";
+const title = "해링턴마레 사업개요 | 우암 해링턴마레 2,205세대 대단지";
 const description =
   "우암 해링턴마레 사업개요: 부산 남구 우암동 198-3번지 일원, 2,205세대·17개 동·최고 36층, 효성중공업·진흥기업 시공. 트리플 브릿지·스카이 커뮤니티 등 단지 특장점을 출처와 함께 정리했습니다.";
 

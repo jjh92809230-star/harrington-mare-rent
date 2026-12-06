@@ -80,7 +80,7 @@ export function Hero({ img, heading, kicker = "해링턴마레", subtitle, lead,
         {lead && <p className="lead">{lead}</p>}
         <div className="actions hero-actions">
           <Link className="btn btn-primary" href="/reservation/#register">관심고객 등록</Link>
-          <Link className="btn btn-gold-outline" href="/reservation/#visit">방문예약</Link>
+          <Link className="btn btn-gold-outline" href={main ? "#home-visit" : "/reservation/#visit"}>방문예약</Link>
           {main && <a className="btn btn-ghost" href={PHONE_TEL} aria-label={`대표번호 ${PHONE} 전화걸기`}>☎ {PHONE}</a>}
         </div>
       </div>
@@ -206,14 +206,14 @@ export function Footer() {
 export function BottomBar() {
   return (
     <nav className="bottom-cta" aria-label="빠른 상담">
-      <a href={PHONE_TEL} aria-label={`대표번호 ${PHONE} 전화상담`}>
-        <span aria-hidden="true">☎</span> 전화상담
+      <a href={PHONE_TEL} aria-label={`대표번호 ${PHONE} 전화상담`} title={`전화상담 ${PHONE}`}>
+        <span className="ic" aria-hidden="true">☎</span> <span className="lbl">전화상담</span>
       </a>
-      <a href={`sms:${SMS_NO}`} aria-label="문자상담">
-        <span aria-hidden="true">✉</span> 문자상담
+      <a href={`sms:${SMS_NO}`} aria-label="문자상담" title="문자상담">
+        <span className="ic" aria-hidden="true">✉</span> <span className="lbl">문자상담</span>
       </a>
-      <a href={TALK_URL} target="_blank" rel="noopener" aria-label="네이버 톡톡 상담(새 창)">
-        <span aria-hidden="true">N</span> 네이버 톡톡
+      <a href={TALK_URL} target="_blank" rel="noopener" aria-label="네이버 톡톡 상담(새 창)" title="네이버 톡톡">
+        <span className="ic" aria-hidden="true">N</span> <span className="lbl">네이버 톡톡</span>
       </a>
     </nav>
   );

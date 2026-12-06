@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 import { ADDRESS, IMAGES } from "@/lib/site";
 
 const path = "/location/";
-const title = "해링턴마레 입지환경 | 우암동 교통·생활·교육·북항";
+const title = "해링턴마레 입지환경 | 부산 북항 우암동 교통·생활·교육";
 const description =
   "우암 해링턴마레가 들어서는 부산 남구 우암동 198-3번지 일원의 교통환경, 생활환경, 교육환경(성천초·우암초·대연중), 북항 재개발 현황을 확인된 자료와 출처로 정리했습니다.";
 

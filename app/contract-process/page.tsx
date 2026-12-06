@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 import { IMAGES } from "@/lib/site";
 
 const path = "/contract-process/";
-const title = "해링턴마레 민간임대 계약·입주 절차";
+const title = "해링턴마레 민간임대 계약·입주 절차 | 상담부터 입주까지";
 const description =
   "해링턴마레 민간임대 계약·입주 절차를 단계별로 안내합니다. 상담·방문예약, 임대조건과 등록 여부 확인, 계약, 잔금·입주, 전입신고·확정일자까지 확인할 내용을 정리했습니다.";
 

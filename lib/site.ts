@@ -1,5 +1,5 @@
 // 사이트 전역 상수. 연락처는 기존 홈페이지(uam-harrington-mare-rent)에서 확인한 값과 동일하게 유지한다.
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://harrington-mare-rent.vercel.app").replace(/\/+$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://harringtonmare-rent.kr").replace(/\/+$/, "");
 export const BASE_PATH = process.env.PREVIEW_BASE_PATH || "";
 // 임시 미리보기(GitHub Pages 등)는 검색 색인 금지 → 중복 콘텐츠 방지
 export const PREVIEW_NOINDEX = process.env.PREVIEW_NOINDEX === "1";
@@ -46,10 +46,8 @@ export const OG_IMAGE = { url: asset("/og-harrington-mare.jpg"), width: 1200, he
 export const NAV = [
   { href: "/overview/", label: "사업개요" },
   { href: "/location/", label: "입지환경" },
-  { href: "/floor-plan/", label: "평면·면적" },
-  { href: "/market-price/", label: "실거래가" },
+  { href: "/floor-plan/", label: "평면안내" },
   { href: "/qualification/", label: "자격조건" },
-  { href: "/deposit-loan/", label: "보증금·대출" },
   { href: "/contract-process/", label: "계약·입주" },
   { href: "/faq/", label: "FAQ" },
   { href: "/reservation/", label: "방문예약" },
@@ -65,8 +63,6 @@ export const SOURCES = {
   molitRent: { name: "국토교통부 · 민간임대주택법 민원사항(임대료 증액 기준)", url: "https://molit.go.kr/USR/policyTarget/dtl.jsp?idx=923" },
   mtRenthome: { name: "머니투데이 · 민간임대 렌트홈 보증 정보 열람 보도(2026.7.13)", url: "https://www.mt.co.kr/article/2026071310342991645" },
   law: { name: "국가법령정보센터 · 민간임대주택에 관한 특별법", url: "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EA%B0%84%EC%9E%84%EB%8C%80%EC%A3%BC%ED%83%9D%EC%97%90%EA%B4%80%ED%95%9C%ED%8A%B9%EB%B3%84%EB%B2%95" },
-  ggLoan: { name: "경기도 주거복지포털 · 버팀목 전세자금 대상 주택 안내", url: "https://housing.gg.go.kr/html/24206.do" },
-  rtMolit: { name: "국토교통부 실거래가 공개시스템", url: "https://rt.molit.go.kr/" },
   renthome: { name: "임대등록시스템 렌트홈", url: "https://www.renthome.go.kr/" },
   schoolzone: { name: "학구도안내서비스(학교 배정 확인)", url: "https://schoolzone.emac.kr/" },
 } as const;

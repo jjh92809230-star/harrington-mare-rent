@@ -5,9 +5,9 @@ import { pageMetadata } from "@/lib/seo";
 import { IMAGES } from "@/lib/site";
 
 const path = "/faq/";
-const title = "해링턴마레 민간임대 자주 묻는 질문";
+const title = "해링턴마레 민간임대 FAQ | 위치·세대수·입주·방문예약";
 const description =
-  "해링턴마레 민간임대 자주 묻는 질문: 위치, 전체 규모, 임대 세대수, 39·49타입 면적, 입주 시기, 자격조건, 전세대출, 임대료 증액, 보증금 보호, 학교, 방문예약, 상담 방법.";
+  "해링턴마레 민간임대 자주 묻는 질문: 위치, 전체 규모, 임대 세대수, 39·49타입 면적, 입주 시기, 신청 자격, 임대료 증액 기준, 학교, 방문예약과 상담 방법.";
 
 export const metadata = pageMetadata({ path, title, description });
 

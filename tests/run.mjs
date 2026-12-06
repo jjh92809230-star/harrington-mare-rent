@@ -24,8 +24,23 @@ for (const [p, type, must] of [["/robots.txt", "text/plain", ["User-Agent: Yeti"
 }
 const sm = await (await fetch(BASE + "/sitemap.xml")).text();
 const sitemapUrls = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => rel(new URL(m[1]).pathname));
-ok("sitemap has ≥ 9 URLs", sitemapUrls.length >= 9, String(sitemapUrls.length));
-const pages = [...new Set([...sitemapUrls, "/market-price/", "/privacy/"])];
+
+const pages = [...new Set([...sitemapUrls, "/privacy/"])];
+ok("sitemap has exactly 8 URLs", sitemapUrls.length === 8, sitemapUrls.join(" "));
+ok("sitemap excludes removed pages", !sitemapUrls.some((u) => /market-price|deposit-loan/.test(u)));
+const smHost = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).origin);
+ok("sitemap uses one host", new Set(smHost).size === 1, [...new Set(smHost)].join(","));
+for (const gone of ["/market-price/", "/deposit-loan/"]) {
+  const r = await fetch(BASE + gone, { redirect: "manual" });
+  ok(`removed page ${gone} → 404`, r.status === 404, String(r.status));
+}
+// X-Robots-Tag 색인 차단 여부(운영 도메인에서는 noindex가 없어야 함)
+{
+  const r = await fetch(BASE + "/");
+  const xr = r.headers.get("x-robots-tag") || "";
+  console.log("      x-robots-tag=" + (xr || "(none)") + " hsts=" + (r.headers.get("strict-transport-security") || "(none)"));
+  if (process.env.EXPECT_INDEX === "1") ok("no X-Robots-Tag noindex", !/noindex/i.test(xr), xr);
+}
 
 // 404
 const nf = await fetch(BASE + "/this-page-does-not-exist/");
@@ -72,9 +87,15 @@ for (const p of pages) {
   if (p === "/" || p === "/faq/") ok(`[${p}] FAQPage JSON-LD`, info.ld.includes("FAQPage"));
   if (p === "/faq/") ok(`[${p}] FAQ ≥ 10`, (await page.locator(".faq details").count()) >= 10);
   console.log(`      robots=${info.robots} indexable=${indexable}`);
+  if (process.env.EXPECT_INDEX === "1" && p !== "/privacy/") ok(`[${p}] indexable (no noindex)`, indexable, info.robots);
+  if (process.env.EXPECT_CANONICAL) ok(`[${p}] canonical on ${process.env.EXPECT_CANONICAL}`, info.canonical === process.env.EXPECT_CANONICAL + p, info.canonical);
+  ok(`[${p}] no links to removed pages`, !info.links.some((h) => /market-price|deposit-loan/.test(h)));
   for (const h of info.links) if (h.startsWith("/")) internal.add(rel(h.split("#")[0]));
   // 상담 링크
   if (p === "/") {
+    ok("home: visit form rendered without JS", (await page.locator("#home-visit form button[type=submit]").textContent())?.includes("방문예약 신청하기"));
+    ok("home: form fields 고객명/연락처/희망일/희망시간/동의", (await page.locator('#home-visit form input[name="name"], #home-visit form input[name="phone"], #home-visit form input[name="date"], #home-visit form select[name="time"], #home-visit form input[name="consent"]').count()) === 5);
+    ok("home: title as specified", info.title === "해링턴마레 민간임대 | 우암 해링턴마레 임대아파트 방문예약", info.title);
     ok("tel:1555-2567 link", info.links.includes("tel:1555-2567"));
     ok("sms:01092809230 link", info.links.includes("sms:01092809230"));
     ok("네이버 톡톡 link", info.links.includes("https://talk.naver.com/profile/w0ftuge"));
@@ -103,7 +124,7 @@ for (const [label, opts] of [["mobile", { viewport: { width: 390, height: 844 },
     ok(`[${label} ${p}] no horizontal overflow`, m.sw <= m.cw, `${m.sw}/${m.cw}`);
     ok(`[${label} ${p}] CLS < 0.1`, m.cls < 0.1, m.cls.toFixed(4));
     ok(`[${label} ${p}] fixed bottom bar`, m.bar);
-    if (["/", "/reservation/", "/floor-plan/", "/location/"].includes(p)) await page.screenshot({ path: `${SHOTS}/${label}${p === "/" ? "-home" : p.replace(/\//g, "-").replace(/-$/, "")}.png`, fullPage: label === "mobile" ? false : false });
+    if (true) await page.screenshot({ path: `${SHOTS}/${label}${p === "/" ? "-home" : p.replace(/\//g, "-").replace(/-$/, "")}.png`, fullPage: label === "mobile" ? false : false });
     await page.close();
   }
   // 모바일 메뉴
@@ -141,6 +162,59 @@ for (const [label, opts] of [["mobile", { viewport: { width: 390, height: 844 },
   await page.waitForTimeout(500);
   const vhref = await vis.locator(".sms-fallback").getAttribute("href").catch(() => null);
   ok(`[${label}] visit form builds SMS link with date`, !!vhref && decodeURIComponent(vhref).includes(d), vhref?.slice(0, 40));
+  await ctx.close();
+}
+
+// 메인 페이지 방문예약 양식(모바일) + 상태 문구
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1" });
+  const page = await ctx.newPage();
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  const f = page.locator("#home-visit form");
+  const box = await f.boundingBox();
+  ok("[home mobile] form directly after hero", box && box.y < 844 * 2.2, String(box?.y));
+  await f.locator("button[type=submit]").click();
+  ok("[home mobile] blocks submit without consent", await f.locator(".form-error").isVisible());
+  await f.locator('input[name="name"]').fill("홍길동");
+  await f.locator('input[name="phone"]').fill("010-1234-5678");
+  const d = new Date(Date.now() + 86400000 * 5).toISOString().slice(0, 10);
+  await f.locator('input[name="date"]').fill(d);
+  await f.locator('select[name="time"]').selectOption({ index: 1 });
+  await f.locator('input[name="consent"]').check();
+  await f.locator("button[type=submit]").click().catch(() => {});
+  await page.waitForTimeout(500);
+  const st = (await f.locator(".form-status").textContent().catch(() => "")) || "";
+  const href = await f.locator(".sms-fallback").getAttribute("href").catch(() => null);
+  ok("[home mobile] SMS link to 01092809230 with date", !!href && href.startsWith("sms:01092809230&body=") && decodeURIComponent(href).includes(d) && decodeURIComponent(href).includes("고객명: 홍길동"));
+  ok("[home mobile] status does not claim completion", st.includes("접수 전") && !st.includes("완료"), st.slice(0, 40));
+  const fs = await f.locator('input[name="name"]').evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+  ok("[home mobile] input font ≥ 16px (no iOS zoom)", fs >= 16, String(fs));
+  await page.screenshot({ path: `${SHOTS}/mobile-home-form.png`, fullPage: false, clip: undefined });
+  await f.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: `${SHOTS}/mobile-home-form.png` });
+  await ctx.close();
+}
+// PC 폭별 메뉴·대표번호 잘림 / 가로 스크롤
+for (const w of [1024, 1180, 1280, 1366, 1440, 1920]) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: 900 } });
+  const page = await ctx.newPage();
+  await page.goto(BASE + "/overview/", { waitUntil: "networkidle" });
+  const r = await page.evaluate(() => {
+    const pill = document.querySelector(".phone-pill").getBoundingClientRect();
+    const menu = document.querySelector(".menu");
+    const vis = getComputedStyle(menu).display !== "none";
+    const links = vis ? [...menu.querySelectorAll("a")].map((a) => a.getBoundingClientRect()) : [];
+    const overlap = links.some((l) => l.right > pill.left - 4) ;
+    return { pillOk: pill.left >= 0 && pill.right <= innerWidth && pill.width > 60, menuVis: vis, overlap, sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, font: document.fonts.check('16px "Pretendard Variable"'), fam: getComputedStyle(document.body).fontFamily.split(",")[0] };
+  });
+  ok(`[pc ${w}] 대표번호 fully visible`, r.pillOk);
+  ok(`[pc ${w}] menu not overlapping 대표번호`, !r.overlap, `menu ${r.menuVis ? "shown" : "collapsed"}`);
+  ok(`[pc ${w}] no horizontal scroll`, r.sw <= r.cw, `${r.sw}/${r.cw}`);
+  if (w === 1440) {
+    await page.waitForFunction(() => document.fonts.status === "loaded", null, { timeout: 10000 }).catch(() => {});
+    const loaded = await page.evaluate(() => [...document.fonts].some((f) => /Pretendard/.test(f.family) && f.status === "loaded"));
+    ok("Korean web font (Pretendard) loaded", loaded, r.fam);
+  }
   await ctx.close();
 }
 

@@ -23,6 +23,10 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ko">
+      <head>
+        {/* 한글 웹폰트: Pretendard 1.3.9(OFL) 자체 호스팅, 동적 서브셋(필요한 글자 파일만 내려받음), font-display: swap */}
+        <link rel="stylesheet" href={asset("/fonts/pretendard/pretendard.css")} />
+      </head>
       <body>
         <a className="skip" href="#main">본문 바로가기</a>
         {children}
