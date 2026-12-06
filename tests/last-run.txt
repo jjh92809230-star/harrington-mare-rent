@@ -10,9 +10,9 @@ PASS  sitemap has ≥ 9 URLs  — 9
 PASS  404 status for unknown page  — 404
 PASS  404 page is noindex
 PASS  [/] 200
-PASS  [/] single H1 with 해링턴마레 (no JS)  — 해링턴마레 민간임대우암 해링턴마레 39·49타입
-PASS  [/] main text visible without JS  — 2277 chars
-PASS  [/] title/description  — 35/110
+PASS  [/] single H1 with 해링턴마레 (no JS)  — 해링턴마레민간임대
+PASS  [/] main text visible without JS  — 1870 chars
+PASS  [/] title/description  — 27/110
 PASS  [/] canonical  — https://harrington-mare-rent.vercel.app/
 PASS  [/] OG + Twitter
 PASS  [/] JSON-LD WebSite/WebPage  — WebSite,WebPage,ApartmentComplex,FAQPage
@@ -23,63 +23,63 @@ PASS  tel:1555-2567 link
 PASS  sms:01092809230 link
 PASS  네이버 톡톡 link
 PASS  [/overview/] 200
-PASS  [/overview/] single H1 with 해링턴마레 (no JS)  — 해링턴마레 사업개요단지 특장점
-PASS  [/overview/] main text visible without JS  — 1414 chars
-PASS  [/overview/] title/description  — 36/115
+PASS  [/overview/] single H1 with 해링턴마레 (no JS)  — 해링턴마레사업개요
+PASS  [/overview/] main text visible without JS  — 1376 chars
+PASS  [/overview/] title/description  — 29/115
 PASS  [/overview/] canonical  — https://harrington-mare-rent.vercel.app/overview/
 PASS  [/overview/] OG + Twitter
 PASS  [/overview/] JSON-LD WebSite/WebPage/Breadcrumb  — WebSite,WebPage,ApartmentComplex,BreadcrumbList
 PASS  [/overview/] all images have alt + size
       robots=index, follow indexable=true
 PASS  [/location/] 200
-PASS  [/location/] single H1 with 해링턴마레 (no JS)  — 해링턴마레 입지환경교통·생활·교육·북항
-PASS  [/location/] main text visible without JS  — 2045 chars
-PASS  [/location/] title/description  — 32/98
+PASS  [/location/] single H1 with 해링턴마레 (no JS)  — 해링턴마레입지환경
+PASS  [/location/] main text visible without JS  — 1926 chars
+PASS  [/location/] title/description  — 28/98
 PASS  [/location/] canonical  — https://harrington-mare-rent.vercel.app/location/
 PASS  [/location/] OG + Twitter
 PASS  [/location/] JSON-LD WebSite/WebPage/Breadcrumb  — WebSite,WebPage,ApartmentComplex,BreadcrumbList
 PASS  [/location/] all images have alt + size
       robots=index, follow indexable=true
 PASS  [/floor-plan/] 200
-PASS  [/floor-plan/] single H1 with 해링턴마레 (no JS)  — 해링턴마레 타입별 평면전용면적·실사용 면적 분석
-PASS  [/floor-plan/] main text visible without JS  — 1672 chars
-PASS  [/floor-plan/] title/description  — 36/99
+PASS  [/floor-plan/] single H1 with 해링턴마레 (no JS)  — 해링턴마레평면·면적
+PASS  [/floor-plan/] main text visible without JS  — 1581 chars
+PASS  [/floor-plan/] title/description  — 26/99
 PASS  [/floor-plan/] canonical  — https://harrington-mare-rent.vercel.app/floor-plan/
 PASS  [/floor-plan/] OG + Twitter
 PASS  [/floor-plan/] JSON-LD WebSite/WebPage/Breadcrumb  — WebSite,WebPage,ApartmentComplex,BreadcrumbList
 PASS  [/floor-plan/] all images have alt + size
       robots=index, follow indexable=true
 PASS  [/qualification/] 200
-PASS  [/qualification/] single H1 with 해링턴마레 (no JS)  — 해링턴마레 민간임대자격조건 안내
-PASS  [/qualification/] main text visible without JS  — 1489 chars
-PASS  [/qualification/] title/description  — 29/90
+PASS  [/qualification/] single H1 with 해링턴마레 (no JS)  — 해링턴마레자격조건
+PASS  [/qualification/] main text visible without JS  — 1423 chars
+PASS  [/qualification/] title/description  — 27/90
 PASS  [/qualification/] canonical  — https://harrington-mare-rent.vercel.app/qualification/
 PASS  [/qualification/] OG + Twitter
 PASS  [/qualification/] JSON-LD WebSite/WebPage/Breadcrumb  — WebSite,WebPage,ApartmentComplex,BreadcrumbList
 PASS  [/qualification/] all images have alt + size
       robots=index, follow indexable=true
 PASS  [/deposit-loan/] 200
-PASS  [/deposit-loan/] single H1 with 해링턴마레 (no JS)  — 해링턴마레 민간임대임대보증금·대출 안내
-PASS  [/deposit-loan/] main text visible without JS  — 1913 chars
-PASS  [/deposit-loan/] title/description  — 36/85
+PASS  [/deposit-loan/] single H1 with 해링턴마레 (no JS)  — 해링턴마레보증금·대출
+PASS  [/deposit-loan/] main text visible without JS  — 1856 chars
+PASS  [/deposit-loan/] title/description  — 24/85
 PASS  [/deposit-loan/] canonical  — https://harrington-mare-rent.vercel.app/deposit-loan/
 PASS  [/deposit-loan/] OG + Twitter
 PASS  [/deposit-loan/] JSON-LD WebSite/WebPage/Breadcrumb  — WebSite,WebPage,ApartmentComplex,BreadcrumbList
 PASS  [/deposit-loan/] all images have alt + size
       robots=index, follow indexable=true
 PASS  [/contract-process/] 200
-PASS  [/contract-process/] single H1 with 해링턴마레 (no JS)  — 해링턴마레 민간임대계약·입주 절차
-PASS  [/contract-process/] main text visible without JS  — 1272 chars
-PASS  [/contract-process/] title/description  — 33/96
+PASS  [/contract-process/] single H1 with 해링턴마레 (no JS)  — 해링턴마레계약·입주
+PASS  [/contract-process/] main text visible without JS  — 1196 chars
+PASS  [/contract-process/] title/description  — 19/96
 PASS  [/contract-process/] canonical  — https://harrington-mare-rent.vercel.app/contract-process/
 PASS  [/contract-process/] OG + Twitter
 PASS  [/contract-process/] JSON-LD WebSite/WebPage/Breadcrumb  — WebSite,WebPage,ApartmentComplex,BreadcrumbList
 PASS  [/contract-process/] all images have alt + size
       robots=index, follow indexable=true
 PASS  [/faq/] 200
-PASS  [/faq/] single H1 with 해링턴마레 (no JS)  — 해링턴마레 민간임대자주 묻는 질문
-PASS  [/faq/] main text visible without JS  — 1014 chars
-PASS  [/faq/] title/description  — 30/103
+PASS  [/faq/] single H1 with 해링턴마레 (no JS)  — 해링턴마레자주 묻는 질문
+PASS  [/faq/] main text visible without JS  — 961 chars
+PASS  [/faq/] title/description  — 19/103
 PASS  [/faq/] canonical  — https://harrington-mare-rent.vercel.app/faq/
 PASS  [/faq/] OG + Twitter
 PASS  [/faq/] JSON-LD WebSite/WebPage/Breadcrumb  — WebSite,WebPage,ApartmentComplex,BreadcrumbList,FAQPage
@@ -88,18 +88,18 @@ PASS  [/faq/] FAQPage JSON-LD
 PASS  [/faq/] FAQ ≥ 10
       robots=index, follow indexable=true
 PASS  [/reservation/] 200
-PASS  [/reservation/] single H1 with 해링턴마레 (no JS)  — 해링턴마레 민간임대방문예약·관심고객 등록
-PASS  [/reservation/] main text visible without JS  — 1144 chars
-PASS  [/reservation/] title/description  — 40/103
+PASS  [/reservation/] single H1 with 해링턴마레 (no JS)  — 해링턴마레방문예약·관심고객 등록
+PASS  [/reservation/] main text visible without JS  — 1145 chars
+PASS  [/reservation/] title/description  — 23/103
 PASS  [/reservation/] canonical  — https://harrington-mare-rent.vercel.app/reservation/
 PASS  [/reservation/] OG + Twitter
 PASS  [/reservation/] JSON-LD WebSite/WebPage/Breadcrumb  — WebSite,WebPage,ApartmentComplex,BreadcrumbList
 PASS  [/reservation/] all images have alt + size
       robots=index, follow indexable=true
 PASS  [/market-price/] 200
-PASS  [/market-price/] single H1 with 해링턴마레 (no JS)  — 해링턴마레 주변아파트 매매·전세 실거래가
-PASS  [/market-price/] main text visible without JS  — 1128 chars
-PASS  [/market-price/] title/description  — 35/79
+PASS  [/market-price/] single H1 with 해링턴마레 (no JS)  — 해링턴마레실거래가
+PASS  [/market-price/] main text visible without JS  — 1084 chars
+PASS  [/market-price/] title/description  — 29/79
 PASS  [/market-price/] canonical  — https://harrington-mare-rent.vercel.app/market-price/
 PASS  [/market-price/] OG + Twitter
 PASS  [/market-price/] JSON-LD WebSite/WebPage/Breadcrumb  — WebSite,WebPage,ApartmentComplex,BreadcrumbList
@@ -107,7 +107,7 @@ PASS  [/market-price/] all images have alt + size
       robots=noindex, follow indexable=false
 PASS  [/privacy/] 200
 PASS  [/privacy/] single H1 with 해링턴마레 (no JS)  — 해링턴마레 민간임대 개인정보 처리방침
-PASS  [/privacy/] main text visible without JS  — 478 chars
+PASS  [/privacy/] main text visible without JS  — 486 chars
 PASS  [/privacy/] title/description  — 25/50
 PASS  [/privacy/] canonical  — https://harrington-mare-rent.vercel.app/privacy/
 PASS  [/privacy/] OG + Twitter

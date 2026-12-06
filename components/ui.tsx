@@ -42,9 +42,23 @@ export function Header({ current }: { current?: string }) {
   );
 }
 
-export function Hero({ img, eyebrow, title, lead, crumbs, chips, sub = true }: { img: Img; eyebrow: string; title: ReactNode; lead: ReactNode; crumbs?: Crumb[]; chips?: string[]; sub?: boolean }) {
+export const EYEBROW = "HARRINGTON MARE";
+
+type HeroProps = {
+  img: Img;
+  /** 화면에 크게 보이는 짧은 제목 */
+  heading: ReactNode;
+  /** H1 위 작은 줄(검색 키워드 '해링턴마레'를 H1 안에 유지). 메인 페이지에서는 사용하지 않음 */
+  kicker?: string;
+  subtitle?: ReactNode;
+  lead?: ReactNode;
+  crumbs?: Crumb[];
+  main?: boolean;
+};
+
+export function Hero({ img, heading, kicker = "해링턴마레", subtitle, lead, crumbs, main = false }: HeroProps) {
   return (
-    <section className={"hero" + (sub ? " sub" : "")} aria-labelledby="page-title">
+    <section className={"hero" + (main ? " hero-main" : " sub")} aria-labelledby="page-title">
       {/* 첫 화면 이미지는 우선 로드(fetchpriority=high), width/height 지정으로 레이아웃 이동 방지 */}
       <img className="bg" src={img.src} srcSet={img.srcSet} sizes="100vw" alt={img.alt} width={img.width} height={img.height} fetchPriority="high" decoding="async" />
       <div className="wrap hero-inner">
@@ -57,31 +71,28 @@ export function Hero({ img, eyebrow, title, lead, crumbs, chips, sub = true }: {
             ))}
           </ol>
         )}
-        <p className="eyebrow">{eyebrow}</p>
-        <h1 id="page-title">{title}</h1>
-        <p className="lead">{lead}</p>
-        {chips && (
-          <ul className="chips">
-            {chips.map((c) => (
-              <li key={c}>{c}</li>
-            ))}
-          </ul>
-        )}
-        <div className="actions">
-          <Link className="btn" href="/reservation/#register">관심고객 등록</Link>
-          <Link className="btn btn-outline" href="/reservation/#visit">방문예약</Link>
-          <a className="btn btn-outline" href={PHONE_TEL} aria-label={`대표번호 ${PHONE} 전화걸기`}>전화 {PHONE}</a>
+        <p className="eyebrow hero-eyebrow">{EYEBROW}</p>
+        <h1 id="page-title">
+          {!main && <span className="h1-kicker">{kicker}</span>}
+          {heading}
+        </h1>
+        {subtitle && <p className="hero-sub">{subtitle}</p>}
+        {lead && <p className="lead">{lead}</p>}
+        <div className="actions hero-actions">
+          <Link className="btn btn-primary" href="/reservation/#register">관심고객 등록</Link>
+          <Link className="btn btn-gold-outline" href="/reservation/#visit">방문예약</Link>
+          {main && <a className="btn btn-ghost" href={PHONE_TEL} aria-label={`대표번호 ${PHONE} 전화걸기`}>☎ {PHONE}</a>}
         </div>
       </div>
-      <p className="wrap hero-note">※ 배경 이미지는 이해를 돕기 위한 참고용 CG(투시도·조감도)이며 실제와 다를 수 있습니다.</p>
+      <p className="wrap hero-note">※ 이미지는 참고용 CG(투시도·조감도)이며 실제와 다를 수 있습니다.</p>
     </section>
   );
 }
 
-export function Head2({ id, eyebrow, title, children }: { id: string; eyebrow: string; title: string; children?: ReactNode }) {
+export function Head2({ id, title, children }: { id: string; eyebrow?: string; title: string; children?: ReactNode }) {
   return (
     <div className="head">
-      <p className="eyebrow">{eyebrow}</p>
+      <p className="eyebrow">{EYEBROW}</p>
       <h2 id={id}>{title}</h2>
       {children && <p>{children}</p>}
     </div>
@@ -135,7 +146,7 @@ export function RelatedLinks({ exclude }: { exclude?: string }) {
   const items = NAV.filter((n) => n.href !== exclude);
   return (
     <nav className="related" aria-label="관련 안내">
-      <p className="eyebrow">MORE GUIDE</p>
+      <p className="eyebrow">{EYEBROW}</p>
       <ul>
         {items.map((n) => (
           <li key={n.href}>
@@ -151,11 +162,13 @@ export function Closing() {
   return (
     <section className="closing">
       <div className="wrap">
-        <p className="eyebrow">CONSULTING</p>
+        <p className="eyebrow">{EYEBROW}</p>
         <h2>해링턴마레 민간임대 상담</h2>
-        <p>모집 세대와 임대조건은 바뀔 수 있습니다. 최신 계약자료 기준으로 안내받으세요.</p>
+        <p>모집 세대와 조건은 상담을 통해 최신 자료로 안내해 드립니다.</p>
         <div className="actions">
-          <a className="btn" href={PHONE_TEL} aria-label={`대표번호 ${PHONE} 전화걸기`}>전화 {PHONE}</a>
+          <Link className="btn btn-primary" href="/reservation/#register">관심고객 등록</Link>
+          <Link className="btn btn-gold-outline" href="/reservation/#visit">방문예약</Link>
+          <a className="btn btn-ghost" href={PHONE_TEL} aria-label={`대표번호 ${PHONE} 전화걸기`}>☎ {PHONE}</a>
           <a className="btn btn-talk" href={TALK_URL} target="_blank" rel="noopener">네이버 톡톡 상담</a>
         </div>
       </div>

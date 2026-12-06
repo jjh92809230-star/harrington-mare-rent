@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 import { IMAGES } from "@/lib/site";
 
 const path = "/contract-process/";
-const title = "해링턴마레 민간임대 계약·입주 절차 | 상담부터 전입신고까지";
+const title = "해링턴마레 민간임대 계약·입주 절차";
 const description =
   "해링턴마레 민간임대 계약·입주 절차를 단계별로 안내합니다. 상담·방문예약, 임대조건과 등록 여부 확인, 계약, 잔금·입주, 전입신고·확정일자까지 확인할 내용을 정리했습니다.";
 
@@ -19,13 +19,12 @@ export default function ContractProcess() {
       description={description}
       img={IMAGES.night}
       crumbName="계약·입주"
-      eyebrow="CONTRACT · MOVE-IN"
-      h1={<>해링턴마레 민간임대<br />계약·입주 절차</>}
-      lead="일반적인 민간임대 계약 흐름입니다. 실제 일정과 서류는 사업주체의 공급 조건과 계약서를 따릅니다."
+      heading={"계약·입주"}
+      lead={"상담부터 입주까지"}
     >
       <section aria-labelledby="s-steps">
         <div className="wrap">
-          <Head2 id="s-steps" eyebrow="STEP BY STEP" title="해링턴마레 임대 계약·입주 6단계" />
+          <Head2 id="s-steps" title="해링턴마레 임대 계약·입주 6단계" />
           <ol className="steps">
             <li><strong>상담·관심고객 등록</strong>전화, 문자, 네이버 톡톡 또는 <Link href="/reservation/#register">관심고객 등록</Link>으로 모집 세대와 임대조건을 문의합니다.</li>
             <li><strong>방문예약·현장 확인</strong><Link href="/reservation/#visit">방문예약</Link> 후 상담 일정을 확정하고, 단지 위치와 주변 환경을 확인합니다.</li>
@@ -41,7 +40,7 @@ export default function ContractProcess() {
 
       <section className="paper" aria-labelledby="s-check">
         <div className="wrap">
-          <Head2 id="s-check" eyebrow="CHECKLIST" title="해링턴마레 임대 계약 전 확인할 6가지" />
+          <Head2 id="s-check" title="해링턴마레 임대 계약 전 확인할 6가지" />
           <ul className="checklist">
             <li>임대사업자 등록 여부와 민간임대주택 유형(렌트홈 조회)</li>
             <li>민간임대주택 표준임대차계약서 사용 여부</li>

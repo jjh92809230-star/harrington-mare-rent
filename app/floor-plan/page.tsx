@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 import { IMAGES, pyeong } from "@/lib/site";
 
 const path = "/floor-plan/";
-const title = "해링턴마레 타입별 평면도·면적 분석 | 39타입·49타입 전용면적";
+const title = "해링턴마레 평면·면적 | 39·49타입 민간임대";
 const description =
   "해링턴마레 민간임대 39타입(전용 37㎡, 148세대)·49타입(전용 48㎡, 74세대)의 평 환산, 전용·실사용 면적의 의미, 세대 비중과 평면 확인 체크리스트를 정리했습니다.";
 
@@ -21,14 +21,13 @@ export default function FloorPlan() {
       description={description}
       img={IMAGES.exterior}
       crumbName="평면·면적"
-      eyebrow="FLOOR PLAN · AREA"
-      h1={<>해링턴마레 타입별 평면<br />전용면적·실사용 면적 분석</>}
-      lead="전용 37㎡와 48㎡, 두 임대 타입의 면적과 세대 구성을 숫자로 비교했습니다."
+      heading={"평면·면적"}
+      lead={"39타입 · 49타입 임대 세대"}
     >
       <section aria-labelledby="s-area">
         <div className="wrap">
-          <Head2 id="s-area" eyebrow="AREA" title="해링턴마레 39·49타입 전용면적과 세대 비중">
-            공개 단지자료의 전용면적 표기를 기준으로 평 환산값과 임대 222세대 안에서의 비중을 계산했습니다.
+          <Head2 id="s-area" title="해링턴마레 39·49타입 전용면적과 세대 비중">
+            공개 단지자료의 전용면적 기준입니다.
           </Head2>
           <div className="table-wrap">
             <table className="wide">
@@ -51,7 +50,7 @@ export default function FloorPlan() {
       <section className="paper" aria-labelledby="s-real">
         <div className="wrap grid2">
           <div>
-            <Head2 id="s-real" eyebrow="REAL USE AREA" title="전용면적과 실사용 면적의 차이" />
+            <Head2 id="s-real" title="전용면적과 실사용 면적의 차이" />
             <h3>전용면적 = 세대 안에서 쓰는 면적</h3>
             <p>전용면적은 방·거실·주방·욕실처럼 한 세대가 단독으로 쓰는 공간의 면적입니다. 계단·복도·엘리베이터 같은 공용면적은 포함하지 않습니다.</p>
             <h3>발코니는 전용면적에 들어가지 않는다</h3>
@@ -67,7 +66,7 @@ export default function FloorPlan() {
 
       <section aria-labelledby="s-plan">
         <div className="wrap">
-          <Head2 id="s-plan" eyebrow="FLOOR PLAN" title="해링턴마레 39·49타입 평면도 안내" />
+          <Head2 id="s-plan" title="해링턴마레 39·49타입 평면도 안내" />
           <div className="callout">
             <b>평면도 공개 상태</b> · 39·49 임대 타입의 공식 평면도(방·욕실 수, 발코니 확장 여부)는 공개된 자료에서 확인되지 않았습니다. 확인되지 않은 구조는 이 페이지에 그리거나 적지 않았으며, 상담 시 공식 평면도로 안내해 드립니다.
           </div>

@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 import { IMAGES } from "@/lib/site";
 
 const path = "/overview/";
-const title = "해링턴마레 사업개요·단지 특장점 | 2,205세대 우암 해링턴마레";
+const title = "해링턴마레 사업개요 | 우암 해링턴마레 2,205세대";
 const description =
   "우암 해링턴마레 사업개요: 부산 남구 우암동 198-3번지 일원, 2,205세대·17개 동·최고 36층, 효성중공업·진흥기업 시공. 트리플 브릿지·스카이 커뮤니티 등 단지 특장점을 출처와 함께 정리했습니다.";
 
@@ -18,14 +18,13 @@ export default function Overview() {
       description={description}
       img={IMAGES.exterior}
       crumbName="사업개요"
-      eyebrow="PROJECT OVERVIEW"
-      h1={<>해링턴마레 사업개요<br />단지 특장점</>}
-      lead="공개된 단지 자료와 언론 보도로 확인되는 내용만 정리했습니다."
+      heading={"사업개요"}
+      lead={"2,205세대 대단지 해링턴마레"}
     >
       <section aria-labelledby="s-summary">
         <div className="wrap grid2">
           <div>
-            <Head2 id="s-summary" eyebrow="SUMMARY" title="해링턴마레 사업개요" />
+            <Head2 id="s-summary" title="해링턴마레 사업개요" />
             <FactsTable
               caption="해링턴마레 단지 개요"
               rows={[
@@ -47,7 +46,7 @@ export default function Overview() {
 
       <section className="paper" aria-labelledby="s-rent">
         <div className="wrap">
-          <Head2 id="s-rent" eyebrow="PRIVATE RENTAL" title="해링턴마레 단지 내 민간임대 구성">
+          <Head2 id="s-rent" title="해링턴마레 단지 내 민간임대 구성">
             2023년 입주자모집공고에 기재된 임대 물량입니다. 현재 모집 세대는 최신 자료로 확인하세요.
           </Head2>
           <div className="table-wrap">
@@ -69,7 +68,7 @@ export default function Overview() {
 
       <section aria-labelledby="s-feature">
         <div className="wrap">
-          <Head2 id="s-feature" eyebrow="FEATURES" title="해링턴마레 단지 특장점">
+          <Head2 id="s-feature" title="해링턴마레 단지 특장점">
             언론 보도와 단지 자료로 확인되는 특징입니다. 세부 시설 구성은 사업주체의 최신 자료를 확인하세요.
           </Head2>
           <div className="cards">

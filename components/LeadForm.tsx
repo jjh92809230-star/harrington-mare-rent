@@ -86,7 +86,7 @@ export default function LeadForm({ mode }: { mode: Mode }) {
           <Link href="/privacy/">자세히 보기</Link>
         </span>
       </label>
-      <button className="btn full" type="submit">
+      <button className="btn btn-primary full" type="submit">
         {mode === "visit" ? "문자로 방문예약 신청" : "문자로 관심고객 등록"}
       </button>
       {error && (

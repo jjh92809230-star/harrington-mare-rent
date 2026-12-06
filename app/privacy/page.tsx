@@ -16,7 +16,7 @@ export default function Privacy() {
       <main id="main">
         <section>
           <div className="wrap" style={{ maxWidth: 820 }}>
-            <p className="eyebrow">PRIVACY</p>
+            <p className="eyebrow">HARRINGTON MARE</p>
             <h1 style={{ fontSize: "clamp(26px,3vw,36px)", margin: "10px 0 24px" }}>해링턴마레 민간임대 개인정보 처리방침</h1>
             <h2 style={{ fontSize: 20, margin: "28px 0 8px" }}>1. 수집 방식</h2>
             <p>이 홈페이지는 입력한 개인정보를 서버에 저장하지 않습니다. 관심고객 등록·방문예약 양식은 이용자의 휴대폰 문자앱을 열어, 이용자가 직접 상담 번호({SMS_NO})로 문자를 전송하는 방식입니다.</p>

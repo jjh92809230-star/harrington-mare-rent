@@ -26,6 +26,16 @@ HOMERUN, QUANT AI, ADFLOW 등 다른 프로젝트와 코드·배포·도메인�
 - 네이버 톡톡: https://talk.naver.com/profile/w0ftuge
 - 로고: 기존 사이트와 같은 텍스트 로고(HARRINGTON MARE). 이미지 로고 없음.
 
+## 3-1. 디자인 원칙 (2026-12 리디자인)
+- 컬러: 딥네이비(--navy #0a1628) + 골드(--gold #c8a96a, --gold-light #e3cd9a). 헤더·조감도 섹션·마무리 섹션은 네이비.
+- 영문 소제목(eyebrow)은 모두 `HARRINGTON MARE`로 통일(`components/ui.tsx`의 EYEBROW).
+- 메인 H1: "해링턴마레 / 민간임대" 두 줄, 서브 "부산 북항의 새로운 프리미엄", 보조 "2,205세대 대단지 · 임대주택 222세대".
+- 세부 페이지 H1: 짧은 제목(예: 사업개요) + 작은 키커 "해링턴마레"(H1 안에 키워드 유지). 분석 보고서식 문구 금지.
+- SEO Title(검색 결과용, 키워드 포함)과 화면 H1(짧고 직관적)은 분리 관리: title은 각 page.tsx의 `title`, H1은 `heading`.
+- 관심고객 등록(.btn-primary 골드)·방문예약(.btn-gold-outline/.btn-navy) 버튼을 가장 눈에 띄게.
+- 상담 바: 모바일은 하단 3분할 고정, PC는 우측 하단 세로 플로팅(첫 화면 버튼을 가리지 않음).
+- 과장 광고 문구·확인되지 않은 임대조건 추가 금지.
+
 ## 4. 구조
 - `app/` 페이지(모두 정적 생성, JS 없이 본문 노출): `/`, `/overview/`, `/location/`, `/floor-plan/`, `/market-price/`, `/qualification/`, `/deposit-loan/`, `/contract-process/`, `/faq/`, `/reservation/`, `/privacy/`(noindex), 404(`not-found.tsx`)
 - `app/robots.ts`, `app/sitemap.ts` → 실제 `/robots.txt`(text/plain), `/sitemap.xml`(application/xml)

@@ -6,7 +6,7 @@ import { IMAGES, SOURCES } from "@/lib/site";
 import { loadMarket, type Band, type Deal } from "@/lib/market";
 
 const path = "/market-price/";
-const title = "해링턴마레 주변 아파트 매매·전세 실거래가 | 부산 남구 우암동";
+const title = "해링턴마레 주변 실거래가 | 우암동 아파트 매매·전세";
 const description =
   "해링턴마레 민간임대와 비교할 수 있는 부산 남구 우암동·감만동·문현동 아파트 매매·전세 실거래가를 국토교통부 실거래가 공개 자료로 정리합니다.";
 
@@ -56,13 +56,12 @@ export default function MarketPrice() {
       description={description}
       img={IMAGES.aerial}
       crumbName="실거래가"
-      eyebrow="MARKET DATA"
-      h1={<>해링턴마레 주변<br />아파트 매매·전세 실거래가</>}
-      lead="국토교통부 실거래가 자료만 사용합니다. 확인되지 않은 시세는 게시하지 않습니다."
+      heading={"실거래가"}
+      lead={"주변 아파트 매매·전세 거래"}
     >
       <section aria-labelledby="s-trade">
         <div className="wrap">
-          <Head2 id="s-trade" eyebrow="TRADE" title="우암동 주변 아파트 매매 실거래가">
+          <Head2 id="s-trade" title="우암동 주변 아파트 매매 실거래가">
             부산 남구 우암·감만·문현동 아파트의 최근 매매 신고 거래입니다.
           </Head2>
           {data?.trade.length ? (
@@ -81,7 +80,7 @@ export default function MarketPrice() {
 
       <section className="paper" aria-labelledby="s-rent">
         <div className="wrap">
-          <Head2 id="s-rent" eyebrow="JEONSE" title="우암동 주변 소형 아파트 전세 실거래가">
+          <Head2 id="s-rent" title="우암동 주변 소형 아파트 전세 실거래가">
             해링턴마레 임대 타입(전용 37㎡·48㎡)과 비교할 수 있도록 전용 60㎡ 이하 전세 거래를 모읍니다.
           </Head2>
           {data?.rent.length ? (
@@ -102,7 +101,7 @@ export default function MarketPrice() {
 
       <section aria-labelledby="s-read">
         <div className="wrap">
-          <Head2 id="s-read" eyebrow="HOW TO READ" title="실거래가를 해링턴마레 민간임대와 비교하는 법" />
+          <Head2 id="s-read" title="실거래가를 해링턴마레 민간임대와 비교하는 법" />
           <ul className="checklist">
             <li>같은 전용면적대(37㎡·48㎡ 전후)끼리 비교하세요.</li>
             <li>준공 연도와 단지 규모가 다르면 같은 면적이어도 가격 차이가 큽니다.</li>

@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 import { IMAGES } from "@/lib/site";
 
 const path = "/qualification/";
-const title = "해링턴마레 민간임대 자격조건 | 신청 자격 확인 방법";
+const title = "해링턴마레 민간임대 자격조건 | 신청 전 확인사항";
 const description =
   "해링턴마레 민간임대 신청 자격조건 안내. 민간임대주택 유형에 따라 달라지는 자격 기준, 무주택·소득 확인 항목, 신청 전 준비할 서류와 확인 창구를 정리했습니다.";
 
@@ -18,13 +18,12 @@ export default function Qualification() {
       description={description}
       img={IMAGES.night}
       crumbName="자격조건"
-      eyebrow="QUALIFICATION"
-      h1={<>해링턴마레 민간임대<br />자격조건 안내</>}
-      lead="자격 기준은 임대주택 유형과 공급 조건에 따라 달라집니다. 확인된 범위와 확인 방법을 구분해 안내합니다."
+      heading={"자격조건"}
+      lead={"신청 전 확인할 기준"}
     >
       <section aria-labelledby="s-status">
         <div className="wrap">
-          <Head2 id="s-status" eyebrow="STATUS" title="해링턴마레 민간임대 자격 확인 현황" />
+          <Head2 id="s-status" title="해링턴마레 민간임대 신청 자격" />
           <FactsTable
             caption="해링턴마레 민간임대 자격 관련 확인 현황"
             rows={[
@@ -41,7 +40,7 @@ export default function Qualification() {
 
       <section className="paper" aria-labelledby="s-type">
         <div className="wrap">
-          <Head2 id="s-type" eyebrow="RENTAL TYPE" title="민간임대주택 유형에 따라 자격이 달라집니다">
+          <Head2 id="s-type" title="민간임대주택 유형에 따라 자격이 달라집니다">
             「민간임대주택에 관한 특별법」상 민간임대주택은 유형에 따라 공급 대상과 절차가 다릅니다.
           </Head2>
           <div className="cards">
@@ -55,7 +54,7 @@ export default function Qualification() {
 
       <section aria-labelledby="s-check">
         <div className="wrap">
-          <Head2 id="s-check" eyebrow="CHECKLIST" title="해링턴마레 임대 신청 전 준비할 것">
+          <Head2 id="s-check" title="해링턴마레 임대 신청 전 준비할 것">
             일반적으로 민간임대 상담·계약 때 확인하는 항목입니다. 실제 필요 서류는 모집 공고 기준을 따릅니다.
           </Head2>
           <ul className="checklist">

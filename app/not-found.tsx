@@ -12,7 +12,7 @@ export default function NotFound() {
       <main id="main">
         <section className="not-found">
           <div className="wrap">
-            <p className="eyebrow">404</p>
+            <p className="eyebrow">HARRINGTON MARE</p>
             <h1>페이지를 찾을 수 없습니다</h1>
             <p>주소가 바뀌었거나 없는 페이지입니다. 아래 안내 페이지를 이용해 주세요.</p>
             <div className="actions" style={{ justifyContent: "center", marginTop: 20 }}>

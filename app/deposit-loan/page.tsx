@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 import { IMAGES } from "@/lib/site";
 
 const path = "/deposit-loan/";
-const title = "해링턴마레 임대보증금·대출 안내 | 보증금 보증·버팀목 면적 기준";
+const title = "해링턴마레 임대보증금·대출 | 민간임대 안내";
 const description =
   "해링턴마레 민간임대 임대보증금 보증 가입 의무, 임대료 증액 5% 상한, 버팀목 전세자금대출 전용 85㎡ 이하 면적 기준과 대출 상담 순서를 안내합니다.";
 
@@ -18,13 +18,12 @@ export default function DepositLoan() {
       description={description}
       img={IMAGES.exterior}
       crumbName="보증금·대출"
-      eyebrow="DEPOSIT · LOAN"
-      h1={<>해링턴마레 민간임대<br />임대보증금·대출 안내</>}
-      lead="보증금 액수와 대출 금리는 게시하지 않습니다. 계약 전에 꼭 확인할 법정 기준과 대출 확인 순서를 정리했습니다."
+      heading={"보증금·대출"}
+      lead={"임대보증금 보호와 전세대출"}
     >
       <section aria-labelledby="s-deposit">
         <div className="wrap">
-          <Head2 id="s-deposit" eyebrow="DEPOSIT" title="해링턴마레 임대보증금 안내 원칙">
+          <Head2 id="s-deposit" title="해링턴마레 임대보증금 안내">
             임대보증금, 월 임대료, 계약기간은 모집 시기와 계약자료에 따라 달라질 수 있습니다. 상담 때 최신 계약자료로 안내합니다.
           </Head2>
           <FactsTable
@@ -40,7 +39,7 @@ export default function DepositLoan() {
 
       <section className="paper" aria-labelledby="s-protect">
         <div className="wrap">
-          <Head2 id="s-protect" eyebrow="PROTECTION" title="등록 민간임대주택 임차인 보호 기준">
+          <Head2 id="s-protect" title="등록 민간임대주택 임차인 보호 기준">
             「민간임대주택에 관한 특별법」에 따른 일반 기준입니다. 해당 세대가 등록 민간임대주택인지 계약 전에 확인하세요.
           </Head2>
           <div className="cards">
@@ -56,7 +55,7 @@ export default function DepositLoan() {
       <section aria-labelledby="s-loan">
         <div className="wrap grid2">
           <div>
-            <Head2 id="s-loan" eyebrow="LOAN" title="버팀목 전세자금대출 면적 기준과 해링턴마레">
+            <Head2 id="s-loan" title="버팀목 전세자금대출 면적 기준과 해링턴마레">
               주택도시기금 버팀목 전세자금대출은 임차 전용면적 85㎡ 이하 주택이 대상입니다.
             </Head2>
             <FactsTable
@@ -86,7 +85,7 @@ export default function DepositLoan() {
 
       <section className="paper" aria-labelledby="s-loan-steps">
         <div className="wrap">
-          <Head2 id="s-loan-steps" eyebrow="PROCESS" title="해링턴마레 전세대출 상담 순서">
+          <Head2 id="s-loan-steps" title="해링턴마레 전세대출 상담 순서">
             민간임대 계약은 임대사업자의 서류 협조가 필요할 수 있으므로 계약 전에 은행 상담을 먼저 받는 것이 안전합니다.
           </Head2>
           <ol className="steps">

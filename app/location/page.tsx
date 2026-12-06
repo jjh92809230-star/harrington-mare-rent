@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 import { ADDRESS, IMAGES } from "@/lib/site";
 
 const path = "/location/";
-const title = "해링턴마레 입지환경 | 우암동 교통·생활·교육·북항 재개발";
+const title = "해링턴마레 입지환경 | 우암동 교통·생활·교육·북항";
 const description =
   "우암 해링턴마레가 들어서는 부산 남구 우암동 198-3번지 일원의 교통환경, 생활환경, 교육환경(성천초·우암초·대연중), 북항 재개발 현황을 확인된 자료와 출처로 정리했습니다.";
 
@@ -20,14 +20,13 @@ export default function Location() {
       description={description}
       img={IMAGES.aerial}
       crumbName="입지환경"
-      eyebrow="LOCATION · UAM-DONG"
-      h1={<>해링턴마레 입지환경<br />교통·생활·교육·북항</>}
-      lead="북항 재개발 권역과 맞닿은 우암동. 확인된 정보만 출처와 함께 적고, 직접 확인하는 방법을 안내합니다."
+      heading={"입지환경"}
+      lead={"북항과 맞닿은 우암동 생활권"}
     >
       <section aria-labelledby="s-addr">
         <div className="wrap grid2">
           <div>
-            <Head2 id="s-addr" eyebrow="ADDRESS" title="해링턴마레 위치" />
+            <Head2 id="s-addr" title="해링턴마레 위치" />
             <ul className="toc" aria-label="이 페이지 목차">
               <li><a href="#s-traffic">교통환경</a></li>
               <li><a href="#s-life">생활환경</a></li>
@@ -47,9 +46,7 @@ export default function Location() {
 
       <section className="paper" aria-labelledby="s-traffic">
         <div className="wrap">
-          <Head2 id="s-traffic" eyebrow="TRAFFIC" title="해링턴마레 교통환경">
-            보도에는 이동 시간이나 거리 수치가 나오지 않으므로, 이 페이지에도 숫자를 적지 않았습니다.
-          </Head2>
+          <Head2 id="s-traffic" title="해링턴마레 교통환경" />
           <div className="cards">
             <div className="card"><h3>부산역 방면</h3><p>보도에 따르면 단지에서 부산역 방면으로 이동할 수 있는 입지로 소개되었습니다.</p></div>
             <div className="card"><h3>서면 방면</h3><p>부산 도심인 서면 생활권으로의 이동이 함께 언급되었습니다.</p></div>
@@ -62,7 +59,7 @@ export default function Location() {
 
       <section aria-labelledby="s-life">
         <div className="wrap">
-          <Head2 id="s-life" eyebrow="LIFESTYLE" title="해링턴마레 생활환경" />
+          <Head2 id="s-life" title="해링턴마레 생활환경" />
           <div className="cards">
             <div className="card"><h3>쇼핑·편의</h3><p>인근 생활편의시설로 커넥트현대 부산과 이마트가 보도에 소개되어 있습니다.</p></div>
             <div className="card"><h3>북항 수변 생활권</h3><p>북항 재개발 권역과 맞닿아 있어 수변 공간 조성에 따른 생활권 변화가 거론됩니다.</p></div>
@@ -74,7 +71,7 @@ export default function Location() {
 
       <section className="paper" aria-labelledby="s-edu">
         <div className="wrap">
-          <Head2 id="s-edu" eyebrow="EDUCATION" title="해링턴마레 교육환경">
+          <Head2 id="s-edu" title="해링턴마레 교육환경">
             단지 주변 학교와 거리입니다. 거리는 부동산 정보 서비스 표기 기준의 대략값입니다.
           </Head2>
           <div className="table-wrap">
@@ -95,7 +92,7 @@ export default function Location() {
 
       <section aria-labelledby="s-bukhang">
         <div className="wrap">
-          <Head2 id="s-bukhang" eyebrow="BUKHANG REDEVELOPMENT" title="해링턴마레와 북항 재개발">
+          <Head2 id="s-bukhang" title="해링턴마레와 북항 재개발">
             우암동은 북항 재개발 권역과 맞닿아 있습니다. 아래는 공개된 진행 상황이며, 일정은 바뀔 수 있습니다.
           </Head2>
           <ul className="checklist">
