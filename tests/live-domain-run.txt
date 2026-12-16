@@ -1,10 +1,10 @@
-(node:1780) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(node:2755) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
 (Use `node --trace-warnings ...` to show where the warning was created)
 
 > harrington-mare-rent@1.0.0 test
 > node tests/run.mjs
 
-(node:1792) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(node:2767) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
 (Use `node --trace-warnings ...` to show where the warning was created)
 PASS  /robots.txt 200  — 200
 PASS  /robots.txt content-type text/plain  — text/plain
@@ -23,10 +23,28 @@ PASS  removed page /deposit-loan/ → 404  — 404
 PASS  no X-Robots-Tag noindex
 PASS  404 status for unknown page  — 404
 PASS  404 page is noindex
+PASS  [yeti] / 200 + no 404 wording in raw HTML  — 200 
+PASS  [yeti] / visible text ≥ 1200 chars  — 3304
+PASS  [yeti] /overview/ 200 + no 404 wording in raw HTML  — 200 
+PASS  [yeti] /overview/ visible text ≥ 1200 chars  — 1782
+PASS  [yeti] /location/ 200 + no 404 wording in raw HTML  — 200 
+PASS  [yeti] /location/ visible text ≥ 1200 chars  — 2319
+PASS  [yeti] /floor-plan/ 200 + no 404 wording in raw HTML  — 200 
+PASS  [yeti] /floor-plan/ visible text ≥ 1200 chars  — 1992
+PASS  [yeti] /qualification/ 200 + no 404 wording in raw HTML  — 200 
+PASS  [yeti] /qualification/ visible text ≥ 1200 chars  — 1823
+PASS  [yeti] /contract-process/ 200 + no 404 wording in raw HTML  — 200 
+PASS  [yeti] /contract-process/ visible text ≥ 1200 chars  — 1614
+PASS  [yeti] /faq/ 200 + no 404 wording in raw HTML  — 200 
+PASS  [yeti] /faq/ visible text ≥ 1200 chars  — 2393
+PASS  [yeti] /reservation/ 200 + no 404 wording in raw HTML  — 200 
+PASS  [yeti] /reservation/ visible text ≥ 1200 chars  — 1528
+PASS  [yeti] /privacy/ 200 + no 404 wording in raw HTML  — 200 
+PASS  [yeti] /privacy/ visible text ≥ 1200 chars  — 1215
 PASS  [/] 200
 PASS  [/] single H1 with 해링턴마레 (no JS)  — 해링턴마레민간임대
-PASS  [/] main text visible without JS  — 2037 chars
-PASS  [/] title/description  — 32/83
+PASS  [/] main text visible without JS  — 2285 chars
+PASS  [/] title/description  — 32/61
 PASS  [/] canonical  — https://harringtonmare-rent.kr/
 PASS  [/] OG + Twitter
 PASS  [/] JSON-LD WebSite/WebPage  — WebSite,WebPage,ApartmentComplex,FAQPage
@@ -37,7 +55,7 @@ PASS  [/] indexable (no noindex)  — index, follow
 PASS  [/] canonical on https://harringtonmare-rent.kr  — https://harringtonmare-rent.kr/
 PASS  [/] no links to removed pages
 PASS  home: visit form rendered without JS
-PASS  home: form fields 고객명/연락처/희망일/희망시간/동의
+PASS  home: form fields 고객명/연락처/민간임대 타입/동의
 PASS  home: title as specified  — 해링턴마레 민간임대 | 우암 해링턴마레 임대아파트 방문예약
 PASS  tel:1555-2567 link
 PASS  sms:01092809230 link
@@ -118,8 +136,8 @@ PASS  [/faq/] canonical on https://harringtonmare-rent.kr  — https://harringto
 PASS  [/faq/] no links to removed pages
 PASS  [/reservation/] 200
 PASS  [/reservation/] single H1 with 해링턴마레 (no JS)  — 해링턴마레방문예약·관심고객 등록
-PASS  [/reservation/] main text visible without JS  — 1016 chars
-PASS  [/reservation/] title/description  — 38/98
+PASS  [/reservation/] main text visible without JS  — 998 chars
+PASS  [/reservation/] title/description  — 38/95
 PASS  [/reservation/] canonical  — https://harringtonmare-rent.kr/reservation/
 PASS  [/reservation/] OG + Twitter
 PASS  [/reservation/] JSON-LD WebSite/WebPage/Breadcrumb  — WebSite,WebPage,ApartmentComplex,BreadcrumbList
@@ -185,9 +203,9 @@ PASS  [mobile /privacy/] fixed bottom bar
 PASS  mobile menu opens
 PASS  [mobile] form blocks submit without consent
 PASS  [mobile] register form builds SMS link  — sms:01092809230&body=%5B%ED%95%B4%EB%A7%
-PASS  [mobile] visit form builds SMS link with date  — sms:01092809230&body=%5B%ED%95%B4%EB%A7%
+PASS  [mobile] visit form builds SMS link with unit type  — sms:01092809230&body=%5B%ED%95%B4%EB%A7%
 PASS  [pc /] no horizontal overflow  — 1440/1440
-PASS  [pc /] CLS < 0.1  — 0.0023
+PASS  [pc /] CLS < 0.1  — 0.0024
 PASS  [pc /] fixed bottom bar
 PASS  [pc /overview/] no horizontal overflow  — 1440/1440
 PASS  [pc /overview/] CLS < 0.1  — 0.0004
@@ -208,17 +226,17 @@ PASS  [pc /faq/] no horizontal overflow  — 1440/1440
 PASS  [pc /faq/] CLS < 0.1  — 0.0004
 PASS  [pc /faq/] fixed bottom bar
 PASS  [pc /reservation/] no horizontal overflow  — 1440/1440
-PASS  [pc /reservation/] CLS < 0.1  — 0.0014
+PASS  [pc /reservation/] CLS < 0.1  — 0.0000
 PASS  [pc /reservation/] fixed bottom bar
 PASS  [pc /privacy/] no horizontal overflow  — 1440/1440
-PASS  [pc /privacy/] CLS < 0.1  — 0.0019
+PASS  [pc /privacy/] CLS < 0.1  — 0.0056
 PASS  [pc /privacy/] fixed bottom bar
 PASS  [pc] form blocks submit without consent
 PASS  [pc] register form builds SMS link  — sms:01092809230?body=%5B%ED%95%B4%EB%A7%
-PASS  [pc] visit form builds SMS link with date  — sms:01092809230?body=%5B%ED%95%B4%EB%A7%
+PASS  [pc] visit form builds SMS link with unit type  — sms:01092809230?body=%5B%ED%95%B4%EB%A7%
 PASS  [home mobile] form directly after hero  — 1195
 PASS  [home mobile] blocks submit without consent
-PASS  [home mobile] SMS link to 01092809230 with date
+PASS  [home mobile] SMS link to 01092809230 with unit type
 PASS  [home mobile] status does not claim completion  — 아직 접수 전입니다. 열린 문자앱에서 전송을 눌러야 신청이 접수됩니다. 
 PASS  [home mobile] input font ≥ 16px (no iOS zoom)  — 16
 PASS  [pc 1024] 대표번호 fully visible
@@ -242,4 +260,4 @@ PASS  [pc 1920] menu not overlapping 대표번호  — menu shown
 PASS  [pc 1920] no horizontal scroll  — 1920/1920
 PASS  [android] SMS link uses smsto:  — smsto:01092809230?body=%5B%ED%
 
-225/225 passed
+243/243 passed

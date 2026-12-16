@@ -10,10 +10,23 @@
 - GitHub Pages 임시 미리보기: **종료**(gh-pages를 빈 사이트로 교체 → 전 경로 404 확인). 브랜치 삭제는 프록시가 403으로 차단
 - 기존 ChatGPT 사이트: 변경 없음(200 정상, 연결·리다이렉트 없음)
 
+## 네이버 소프트 404 대응 (2026-12-16, 커밋 8573d62)
+- 서치어드바이저(12-14 진단): 색인 0, 색인제외 1(소프트 404), SEO 오류 0
+- 원인: Next.js가 app/not-found.tsx 내용을 모든 정상 페이지 HTML(RSC 데이터)에 함께 넣음 → 8개 페이지 원본 HTML에
+  "페이지를 찾을 수 없습니다", "없는 페이지입니다" 문구가 들어 있었음(화면에는 안 보이지만 로봇은 읽음)
+- 수정: 404 문구를 클라이언트 컴포넌트(components/NotFoundBody.tsx)로 이동 → 정상 페이지 0건, 실제 404 페이지에서만 표시(HTTP 404 유지)
+- 메인 개요에 확인된 사실만으로 구성한 소개 문단 추가(Yeti 기준 본문 3,039 → 3,304자)
+- 점검 결과(이상 없음): Yeti·브라우저 응답 동일(200, 같은 HTML), 없는 주소·실거래가·보증금·대출 404,
+  http·www·vercel.app → 대표 주소 308, robots·sitemap 정상, noindex·X-Robots-Tag 없음, middleware·rewrite 없음,
+  모든 페이지 정적 생성(JS 없이 본문 노출), 기존 ChatGPT 사이트와 텍스트 중복 4.7~10.1%·동일 문장 0건
+- 방화벽: Claude 커넥터 권한 없음(404) → 외부 Yeti UA 요청에서 챌린지·차단 없음만 확인
+- 테스트: 정식 도메인 243/243(tests/live-domain-run.txt), Yeti 원본 HTML 검사 18개 추가
+- 사용자 작업: 서치어드바이저 → 요청 → 웹 페이지 수집에 메인·8개 URL 재요청, 사이트맵 재제출 → 다음 진단 결과 확인
+
 ## 도메인 연결 (2026-12-06)
 - 사용자 완료: Vercel Domains에 harringtonmare-rent.kr 추가, 호스팅케이알 `A @ 216.150.1.1 TTL 180`(Vercel 화면 지정 IP), 네임서버 유지, 파킹·포워딩 OFF
 - DNS(Google·Cloudflare DoH): @ A 216.150.1.1 전파 완료 / NS ns1~4.hosting.co.kr / CAA·MX·TXT·AAAA 없음
-- **www.harringtonmare-rent.kr: 레코드 없음(NXDOMAIN)** → 사용자 작업 필요(아래)
+- www.harringtonmare-rent.kr: 사용자 추가 완료(CNAME → Vercel), https www → 대표 주소 308 확인(2026-12-16)
 - SSL: DNS 반영 직후 TLS 연결 끊김 → 약 06:30(KST 15:30)에 발급 완료. 발급 직후 일부 요청 실패(약 13%)가 있었으나 이후 20/20 정상
 - vercel.app 308 리다이렉트: next.config.ts에서 Vercel Production 기본 활성(`CANONICAL_REDIRECT=0`이면 해제), Host *.vercel.app에만 적용
 
