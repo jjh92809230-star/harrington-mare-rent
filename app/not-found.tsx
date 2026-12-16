@@ -1,8 +1,8 @@
-import Link from "next/link";
 import type { Metadata } from "next";
 import { Header } from "@/components/ui";
-import { NAV } from "@/lib/site";
+import NotFoundBody from "@/components/NotFoundBody";
 
+// 주의: 이 파일(서버 컴포넌트)에는 '찾을 수 없음' 같은 오류 문구를 직접 쓰지 않는다(components/NotFoundBody.tsx 설명 참고).
 export const metadata: Metadata = { title: { absolute: "페이지를 찾을 수 없습니다 | 해링턴마레 민간임대" }, robots: { index: false, follow: true } };
 
 export default function NotFound() {
@@ -10,19 +10,7 @@ export default function NotFound() {
     <>
       <Header />
       <main id="main">
-        <section className="not-found">
-          <div className="wrap">
-            <p className="eyebrow">HARRINGTON MARE</p>
-            <h1>페이지를 찾을 수 없습니다</h1>
-            <p>주소가 바뀌었거나 없는 페이지입니다. 아래 안내 페이지를 이용해 주세요.</p>
-            <div className="actions" style={{ justifyContent: "center", marginTop: 20 }}>
-              <Link className="btn" href="/">홈으로 이동</Link>
-            </div>
-            <ul className="toc" style={{ justifyContent: "center", marginTop: 28 }}>
-              {NAV.map((n) => (<li key={n.href}><Link href={n.href}>{n.label}</Link></li>))}
-            </ul>
-          </div>
-        </section>
+        <NotFoundBody />
       </main>
     </>
   );

@@ -264,3 +264,6 @@ section.hero{padding:0}
  .bottom-cta .ic{font-size:18px;line-height:1}
  .bottom-cta .lbl{font-size:10px;letter-spacing:-.02em;white-space:nowrap}
 }
+
+/* 메인 개요 소개 문단(검색로봇이 읽는 본문) */
+.intro-text{margin:0 0 18px;line-height:1.75;word-break:keep-all}

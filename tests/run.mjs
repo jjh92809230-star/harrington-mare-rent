@@ -48,6 +48,20 @@ const nfText = await nf.text();
 ok("404 status for unknown page", nf.status === 404, String(nf.status));
 ok("404 page is noindex", /<meta name="robots" content="noindex/.test(nfText));
 
+// 소프트 404 방지(네이버 서치어드바이저 '소프트 404' 색인제외 대응, 2026-12-16):
+// 네이버 Yeti UA로 받은 원본 HTML(JS 실행 전, 스크립트 포함)에 404 안내 문구가 없어야 하고, 본문 텍스트가 충분해야 한다.
+{
+  const YETI = "Mozilla/5.0 (compatible; Yeti/1.1; +https://naver.me/spd)";
+  for (const p of pages) {
+    const r = await fetch(BASE + p, { headers: { "user-agent": YETI }, redirect: "manual" });
+    const raw = await r.text();
+    const hits = ["찾을 수 없", "없는 페이지", "This page could not be found", "NEXT_NOT_FOUND"].filter((s) => raw.includes(s));
+    const text = raw.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    ok(`[yeti] ${p} 200 + no 404 wording in raw HTML`, r.status === 200 && hits.length === 0, `${r.status} ${hits.join(",")}`);
+    ok(`[yeti] ${p} visible text ≥ 1200 chars`, text.length >= 1200, String(text.length));
+  }
+}
+
 const browser = await chromium.launch();
 
 // 2) JS 비활성 상태 HTML 검사
@@ -94,7 +108,7 @@ for (const p of pages) {
   // 상담 링크
   if (p === "/") {
     ok("home: visit form rendered without JS", (await page.locator("#home-visit form button[type=submit]").textContent())?.includes("방문예약 신청하기"));
-    ok("home: form fields 고객명/연락처/희망일/희망시간/동의", (await page.locator('#home-visit form input[name="name"], #home-visit form input[name="phone"], #home-visit form input[name="date"], #home-visit form select[name="time"], #home-visit form input[name="consent"]').count()) === 5);
+    ok("home: form fields 고객명/연락처/민간임대 타입/동의", (await page.locator('#home-visit form input[name="name"], #home-visit form input[name="phone"], #home-visit form select[name="unitType"], #home-visit form input[name="consent"]').count()) === 4);
     ok("home: title as specified", info.title === "해링턴마레 민간임대 | 우암 해링턴마레 임대아파트 방문예약", info.title);
     ok("tel:1555-2567 link", info.links.includes("tel:1555-2567"));
     ok("sms:01092809230 link", info.links.includes("sms:01092809230"));
@@ -154,14 +168,13 @@ for (const [label, opts] of [["mobile", { viewport: { width: 390, height: 844 },
   const vis = page.locator("#visit form");
   await vis.locator('input[name="name"]').fill("홍길동");
   await vis.locator('input[name="phone"]').fill("01012345678");
-  const d = new Date(Date.now() + 86400000 * 3).toISOString().slice(0, 10);
-  await vis.locator('input[name="date"]').fill(d);
-  await vis.locator('select[name="time"]').selectOption({ index: 1 });
+  const d = "민간임대 타입: 49타입";
+  await vis.locator('select[name="unitType"]').selectOption("49타입");
   await vis.locator('input[name="consent"]').check();
   await vis.locator("button[type=submit]").click().catch(() => {});
   await page.waitForTimeout(500);
   const vhref = await vis.locator(".sms-fallback").getAttribute("href").catch(() => null);
-  ok(`[${label}] visit form builds SMS link with date`, !!vhref && decodeURIComponent(vhref).includes(d), vhref?.slice(0, 40));
+  ok(`[${label}] visit form builds SMS link with unit type`, !!vhref && decodeURIComponent(vhref).includes(d), vhref?.slice(0, 40));
   await ctx.close();
 }
 
@@ -177,15 +190,14 @@ for (const [label, opts] of [["mobile", { viewport: { width: 390, height: 844 },
   ok("[home mobile] blocks submit without consent", await f.locator(".form-error").isVisible());
   await f.locator('input[name="name"]').fill("홍길동");
   await f.locator('input[name="phone"]').fill("010-1234-5678");
-  const d = new Date(Date.now() + 86400000 * 5).toISOString().slice(0, 10);
-  await f.locator('input[name="date"]').fill(d);
-  await f.locator('select[name="time"]').selectOption({ index: 1 });
+  const d = "민간임대 타입: 39타입";
+  await f.locator('select[name="unitType"]').selectOption("39타입");
   await f.locator('input[name="consent"]').check();
   await f.locator("button[type=submit]").click().catch(() => {});
   await page.waitForTimeout(500);
   const st = (await f.locator(".form-status").textContent().catch(() => "")) || "";
   const href = await f.locator(".sms-fallback").getAttribute("href").catch(() => null);
-  ok("[home mobile] SMS link to 01092809230 with date", !!href && href.startsWith("sms:01092809230&body=") && decodeURIComponent(href).includes(d) && decodeURIComponent(href).includes("고객명: 홍길동"));
+  ok("[home mobile] SMS link to 01092809230 with unit type", !!href && href.startsWith("sms:01092809230&body=") && decodeURIComponent(href).includes(d) && decodeURIComponent(href).includes("고객명: 홍길동"));
   ok("[home mobile] status does not claim completion", st.includes("접수 전") && !st.includes("완료"), st.slice(0, 40));
   const fs = await f.locator('input[name="name"]').evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
   ok("[home mobile] input font ≥ 16px (no iOS zoom)", fs >= 16, String(fs));
