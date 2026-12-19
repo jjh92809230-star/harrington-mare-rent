@@ -4,7 +4,8 @@ import { SITE_URL, SITE_NAME, asset } from "@/lib/site";
 import { BottomBar, Footer } from "@/components/ui";
 
 const naver = process.env.NAVER_SITE_VERIFICATION?.trim();
-const google = process.env.GOOGLE_SITE_VERIFICATION?.trim();
+// Public Search Console verification tag; retain any existing verification value.
+const google = Array.from(new Set(["uBGGNS_tf4iMTQ0O5sdHqzHo8RFYfm8KpdiGntg8ncU", process.env.GOOGLE_SITE_VERIFICATION?.trim()].filter((value): value is string => Boolean(value))));
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   icons: { icon: asset("/favicon.svg") },
   formatDetection: { telephone: false },
   verification: {
-    ...(google ? { google } : {}),
+    google,
     ...(naver ? { other: { "naver-site-verification": naver } } : {}),
   },
 };
