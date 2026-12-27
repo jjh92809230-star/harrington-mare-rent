@@ -1,15 +1,15 @@
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
-import { FactsTable, Head2, Photo, Src } from "@/components/ui";
+import { FactsTable, Head2, Photo, Src, JsonLd } from "@/components/ui";
 import { HOME_FAQ } from "@/lib/faq";
 import { pageMetadata } from "@/lib/seo";
-import { IMAGES, PHONE, PHONE_TEL } from "@/lib/site";
+import { IMAGES, PHONE, PHONE_TEL, SITE_URL } from "@/lib/site";
 import LeadForm from "@/components/LeadForm";
 
 const path = "/";
 const title = "해링턴마레 민간임대 | 우암 해링턴마레 임대아파트 방문예약";
 const description =
-  "부산 남구 우암 해링턴마레 민간임대 안내. 39·49타입 평면, 신청자격, 계약 절차와 방문예약을 확인하세요.";
+  "부산 남구 우암동 해링턴마레 민간임대 39·49타입 평면과 신청 자격, 계약 절차를 확인하고 방문 상담을 예약하세요. 대표번호 1555-2567 · 매일 09:00~21:00.";
 
 export const metadata = pageMetadata({ path, title, description });
 
@@ -34,6 +34,25 @@ export default function Home() {
       lead={"2,205세대 대단지 · 임대주택 222세대"}
       faq={HOME_FAQ}
     >
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": SITE_URL + "/#consultation",
+        name: "해링턴마레 민간임대 입주 상담",
+        mainEntityOfPage: { "@id": SITE_URL + "/#webpage" },
+        url: SITE_URL + "/reservation/#visit",
+        provider: {
+          "@type": "Organization",
+          name: "해링턴마레 민간임대 상담센터",
+          url: SITE_URL + "/",
+          telephone: PHONE,
+        },
+        hoursAvailable: {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          opens: "09:00", closes: "21:00",
+        },
+      }} />
       <section className="home-visit" id="home-visit" aria-labelledby="s-visit">
         <div className="wrap home-visit-grid">
           <div className="home-visit-copy">
@@ -42,8 +61,9 @@ export default function Home() {
             <p>고객명과 연락처를 입력하고 희망 타입을 선택해 주시면 담당자가 확인 후 연락드립니다.</p>
             <ul className="home-visit-points">
               <li>대표번호 <a href={PHONE_TEL}>{PHONE}</a></li>
+              <li>전화 상담 매일 09:00~21:00 (주말 포함)</li>
               <li>문자로 접수 · 일정은 담당자 확인 후 확정</li>
-              <li>관심고객 등록만 원하시면 <Link href="/reservation/#register">여기</Link></li>
+              <li><Link href="/reservation/#register">관심고객 등록하기</Link></li>
             </ul>
           </div>
           <div className="form-card home-form-card">
