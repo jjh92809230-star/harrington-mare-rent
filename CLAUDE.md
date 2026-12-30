@@ -51,6 +51,7 @@ HOMERUN, QUANT AI, ADFLOW 등 다른 프로젝트와 코드·배포·도메인�
 - `tests/run.mjs` 통합 테스트(Playwright)
 
 ## 5. SEO 규칙
+- IndexNow 키 파일: `public/471b335a27d474b3dd2a573759a89b76.txt`(공개 값). 페이지를 추가·수정하면 api.indexnow.org로 URL을 통보한다.
 - 페이지마다 고유 title·description·canonical·OG·Twitter Card, H1 1개(‘해링턴마레’ 포함), H2/H3 계층.
 - robots: `*`, Yeti, Googlebot, Bingbot, OAI-SearchBot 및 AI 검색 로봇(ChatGPT-User, PerplexityBot, Claude-SearchBot 등) 허용 / `/admin/`, `/api/` 차단.
 - **app/not-found.tsx(서버 컴포넌트)에 '찾을 수 없음' 등 오류 문구를 직접 쓰지 않는다.** Next.js가 모든 페이지 HTML에 포함시켜 네이버가 소프트 404로 판단함. 문구는 components/NotFoundBody.tsx(클라이언트)에 둔다.

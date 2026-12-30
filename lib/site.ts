@@ -15,7 +15,7 @@ export const ADDRESS = "부산광역시 남구 우암동 198-3번지 일원";
 // 빌드 날짜를 쓰면 내용이 그대로여도 매번 바뀌어 검색엔진이 lastmod를 신뢰하지 않으므로, 내용을 고친 페이지만 직접 갱신한다.
 export const PAGE_UPDATED: Record<string, string> = {
   "/": "2026-12-30",
-  "/overview/": "2026-12-06",
+  "/overview/": "2026-12-30",
   "/location/": "2026-12-06",
   "/floor-plan/": "2026-12-06",
   "/qualification/": "2026-12-30",
@@ -86,6 +86,7 @@ export const SOURCES = {
   law: { name: "국가법령정보센터 · 민간임대주택에 관한 특별법", url: "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EA%B0%84%EC%9E%84%EB%8C%80%EC%A3%BC%ED%83%9D%EC%97%90%EA%B4%80%ED%95%9C%ED%8A%B9%EB%B3%84%EB%B2%95" },
   leaseLaw: { name: "국가법령정보센터 · 주택임대차보호법", url: "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A3%BC%ED%83%9D%EC%9E%84%EB%8C%80%EC%B0%A8%EB%B3%B4%ED%98%B8%EB%B2%95" },
   myhome: { name: "마이홈포털(공공임대·주거지원 안내)", url: "https://www.myhome.go.kr/" },
+  applyhomeMare: { name: "청약홈 · 해링턴 마레 입주자모집공고(2023.11.16)", url: "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2023000625&pblancNo=2023000625" },
   applyhome: { name: "청약홈(모집공고 조회)", url: "https://www.applyhome.co.kr/" },
   renthome: { name: "임대등록시스템 렌트홈", url: "https://www.renthome.go.kr/" },
   schoolzone: { name: "학구도안내서비스(학교 배정 확인)", url: "https://schoolzone.emac.kr/" },

@@ -90,7 +90,7 @@ export default function Home() {
                 ["입주 예정", "2026년 12월(최신 공지 확인 필요)"],
               ]}
             />
-            <Src keys={["existing", "richgo"]} />
+            <Src keys={["applyhomeMare", "existing", "richgo"]} />
             <p><Link href="/overview/">해링턴마레 사업개요 자세히 보기 →</Link></p>
           </div>
           <Photo img={{ ...IMAGES.night, sizes: "(max-width: 960px) 100vw, 560px" }} caption="해링턴마레와 북항 일대 야경 투시도 · 참고용 CG로 실제와 다를 수 있습니다." />
