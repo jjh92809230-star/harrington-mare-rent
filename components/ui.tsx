@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { NAV, PHONE, PHONE_TEL, SOURCES, TALK_URL, SMS_NO, type Img, type SourceKey } from "@/lib/site";
+import { GUIDES, NAV, PHONE, PHONE_TEL, SOURCES, TALK_URL, SMS_NO, type Img, type SourceKey } from "@/lib/site";
 import type { Crumb } from "@/lib/seo";
 
 export function JsonLd({ data }: { data: object }) {
@@ -153,6 +153,11 @@ export function RelatedLinks({ exclude }: { exclude?: string }) {
             <Link href={n.href}>해링턴마레 {n.label} →</Link>
           </li>
         ))}
+        {GUIDES.filter((g) => g.href !== exclude).map((g) => (
+          <li key={g.href}>
+            <Link href={g.href}>{g.label} →</Link>
+          </li>
+        ))}
       </ul>
     </nav>
   );
@@ -187,6 +192,9 @@ export function Footer() {
               <li><Link href="/">홈</Link></li>
               {NAV.map((n) => (
                 <li key={n.href}><Link href={n.href}>{n.label}</Link></li>
+              ))}
+              {GUIDES.map((g) => (
+                <li key={g.href}><Link href={g.href}>{g.label}</Link></li>
               ))}
               <li><Link href="/privacy/">개인정보 처리방침</Link></li>
             </ul>

@@ -10,7 +10,22 @@ export const PHONE_TEL = "tel:1555-2567";
 export const SMS_NO = "01092809230";
 export const TALK_URL = "https://talk.naver.com/profile/w0ftuge";
 export const ADDRESS = "부산광역시 남구 우암동 198-3번지 일원";
-export const BUILD_DATE = process.env.BUILD_DATE || new Date().toISOString().slice(0, 10);
+
+// 페이지별 실제 내용 수정일. 사이트맵 lastmod와 JSON-LD dateModified에 쓴다.
+// 빌드 날짜를 쓰면 내용이 그대로여도 매번 바뀌어 검색엔진이 lastmod를 신뢰하지 않으므로, 내용을 고친 페이지만 직접 갱신한다.
+export const PAGE_UPDATED: Record<string, string> = {
+  "/": "2026-12-30",
+  "/overview/": "2026-12-06",
+  "/location/": "2026-12-06",
+  "/floor-plan/": "2026-12-06",
+  "/qualification/": "2026-12-30",
+  "/contract-process/": "2026-12-06",
+  "/faq/": "2026-12-30",
+  "/reservation/": "2026-12-06",
+  "/privacy/": "2026-12-06",
+  "/guide/private-rental-10-year/": "2026-12-30",
+  "/guide/busan-small-apartment/": "2026-12-30",
+};
 
 export type Img = { src: string; srcSet: string; sizes: string; width: number; height: number; alt: string };
 
@@ -53,6 +68,12 @@ export const NAV = [
   { href: "/reservation/", label: "방문예약" },
 ] as const;
 
+// 현장명을 모르는 고객의 일반 검색어에 답하는 안내 글. 상단 메뉴(고정)에는 넣지 않고 하단·관련 링크로 연결한다.
+export const GUIDES = [
+  { href: "/guide/private-rental-10-year/", label: "10년 장기 민간임대 안내" },
+  { href: "/guide/busan-small-apartment/", label: "부산 소형아파트 임대 안내" },
+] as const;
+
 // 출처: 페이지에 적는 모든 사실은 아래 출처 중 하나 이상과 연결한다.
 export const SOURCES = {
   existing: { name: "기존 우암 해링턴마레 민간임대 안내 페이지(2023 입주자모집공고 기준 정리)", url: "https://uam-harrington-mare-rent.jjh92809230.chatgpt.site/" },
@@ -63,6 +84,9 @@ export const SOURCES = {
   molitRent: { name: "국토교통부 · 민간임대주택법 민원사항(임대료 증액 기준)", url: "https://molit.go.kr/USR/policyTarget/dtl.jsp?idx=923" },
   mtRenthome: { name: "머니투데이 · 민간임대 렌트홈 보증 정보 열람 보도(2026.7.13)", url: "https://www.mt.co.kr/article/2026071310342991645" },
   law: { name: "국가법령정보센터 · 민간임대주택에 관한 특별법", url: "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EA%B0%84%EC%9E%84%EB%8C%80%EC%A3%BC%ED%83%9D%EC%97%90%EA%B4%80%ED%95%9C%ED%8A%B9%EB%B3%84%EB%B2%95" },
+  leaseLaw: { name: "국가법령정보센터 · 주택임대차보호법", url: "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A3%BC%ED%83%9D%EC%9E%84%EB%8C%80%EC%B0%A8%EB%B3%B4%ED%98%B8%EB%B2%95" },
+  myhome: { name: "마이홈포털(공공임대·주거지원 안내)", url: "https://www.myhome.go.kr/" },
+  applyhome: { name: "청약홈(모집공고 조회)", url: "https://www.applyhome.co.kr/" },
   renthome: { name: "임대등록시스템 렌트홈", url: "https://www.renthome.go.kr/" },
   schoolzone: { name: "학구도안내서비스(학교 배정 확인)", url: "https://schoolzone.emac.kr/" },
 } as const;

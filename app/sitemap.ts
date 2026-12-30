@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { BUILD_DATE, SITE_URL } from "@/lib/site";
+import { PAGE_UPDATED, SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -12,7 +12,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/qualification/", 0.8],
     ["/contract-process/", 0.8],
     ["/faq/", 0.8],
+    ["/guide/private-rental-10-year/", 0.8],
+    ["/guide/busan-small-apartment/", 0.8],
     ["/reservation/", 0.7],
   ];
-  return paths.map(([p, priority]) => ({ url: SITE_URL + p, lastModified: BUILD_DATE, changeFrequency: "weekly", priority }));
+  return paths.map(([p, priority]) => ({ url: SITE_URL + p, lastModified: PAGE_UPDATED[p], changeFrequency: "weekly", priority }));
 }

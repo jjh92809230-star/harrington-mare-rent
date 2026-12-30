@@ -41,12 +41,7 @@ export default function Home() {
         name: "해링턴마레 민간임대 입주 상담",
         mainEntityOfPage: { "@id": SITE_URL + "/#webpage" },
         url: SITE_URL + "/reservation/#visit",
-        provider: {
-          "@type": "Organization",
-          name: "해링턴마레 민간임대 상담센터",
-          url: SITE_URL + "/",
-          telephone: PHONE,
-        },
+        provider: { "@id": SITE_URL + "/#consultation-center" },
         hoursAvailable: {
           "@type": "OpeningHoursSpecification",
           dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
@@ -155,6 +150,7 @@ export default function Home() {
             ))}
           </div>
           <p style={{ marginTop: 18 }}><Link href="/faq/">해링턴마레 FAQ 전체 보기 →</Link></p>
+          <p>임대 제도부터 알아보려면 <Link href="/guide/private-rental-10-year/">10년 장기 민간임대 안내</Link>와 <Link href="/guide/busan-small-apartment/">부산 소형아파트 임대 안내</Link>를 참고하세요.</p>
         </div>
       </section>
     </PageShell>

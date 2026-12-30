@@ -42,6 +42,7 @@ HOMERUN, QUANT AI, ADFLOW 등 다른 프로젝트와 코드·배포·도메인�
 - 정식 주소: **https://harringtonmare-rent.kr/** (Vercel 기본 주소 https://harrington-mare-rent-1f4s.vercel.app/)
 - 메뉴(고정): 사업개요 `/overview/` · 입지환경 `/location/` · 평면안내 `/floor-plan/` · 자격조건 `/qualification/` · 계약·입주 `/contract-process/` · FAQ `/faq/` · 방문예약 `/reservation/`
 - `app/` 페이지(모두 정적 생성, JS 없이 본문 노출): 위 7개 + `/`(메인, 히어로 바로 아래 방문예약 양식 #home-visit) + `/privacy/`(noindex) + 404(`not-found.tsx`)
+- 일반 검색어 안내 글(2026-12-30): `/guide/private-rental-10-year/`, `/guide/busan-small-apartment/`. 상단 메뉴에는 넣지 않고 `GUIDES`(lib/site.ts)로 하단·관련 링크에 연결. 해링턴마레를 '10년 임대'라고 단정하지 않는다(공식 자료 미확인).
 - `app/robots.ts`, `app/sitemap.ts` → 실제 `/robots.txt`(text/plain), `/sitemap.xml`(application/xml)
 - `components/ui.tsx` 공통 UI, `components/PageShell.tsx` 페이지 틀, `components/LeadForm.tsx` 관심고객 등록·방문예약, `components/NotFoundBody.tsx` 404 문구(클라이언트 컴포넌트는 이 둘뿐)
 - `lib/site.ts` 상수·출처·이미지, `lib/seo.ts` 메타데이터·JSON-LD(WebSite, WebPage, ApartmentComplex, BreadcrumbList, FAQPage), `lib/faq.ts` FAQ(10개 이상 유지)
@@ -51,8 +52,9 @@ HOMERUN, QUANT AI, ADFLOW 등 다른 프로젝트와 코드·배포·도메인�
 
 ## 5. SEO 규칙
 - 페이지마다 고유 title·description·canonical·OG·Twitter Card, H1 1개(‘해링턴마레’ 포함), H2/H3 계층.
-- robots: `*`, Yeti, Googlebot, Bingbot, OAI-SearchBot 허용 / `/admin/`, `/api/` 차단.
+- robots: `*`, Yeti, Googlebot, Bingbot, OAI-SearchBot 및 AI 검색 로봇(ChatGPT-User, PerplexityBot, Claude-SearchBot 등) 허용 / `/admin/`, `/api/` 차단.
 - **app/not-found.tsx(서버 컴포넌트)에 '찾을 수 없음' 등 오류 문구를 직접 쓰지 않는다.** Next.js가 모든 페이지 HTML에 포함시켜 네이버가 소프트 404로 판단함. 문구는 components/NotFoundBody.tsx(클라이언트)에 둔다.
+- 사이트맵 lastmod·JSON-LD dateModified는 `PAGE_UPDATED`(lib/site.ts) 값이다. 페이지 내용을 고치면 해당 날짜를 직접 갱신한다.
 - 개인정보는 서버에 저장하지 않는다(문자앱 전송 방식). 관리자 페이지를 만들면 반드시 noindex + robots 차단.
 
 ## 6. 환경변수 (Vercel Project Settings)

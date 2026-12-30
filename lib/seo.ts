@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { OG_IMAGE, SITE_NAME, SITE_URL, ADDRESS, BUILD_DATE, IMAGES, BASE_PATH, PREVIEW_NOINDEX } from "./site";
+import { OG_IMAGE, SITE_NAME, SITE_URL, ADDRESS, PAGE_UPDATED, PHONE, IMAGES, BASE_PATH, PREVIEW_NOINDEX } from "./site";
 
 type PageMeta = { path: string; title: string; description: string; index?: boolean };
 
@@ -41,10 +41,13 @@ export function graphFor(opts: { path: string; title: string; description: strin
       isPartOf: { "@id": SITE_URL + "/#website" },
       about: { "@id": SITE_URL + "/#complex" },
       primaryImageOfPage: { "@type": "ImageObject", url: SITE_URL + IMAGES.night.src.slice(BASE_PATH.length), width: IMAGES.night.width, height: IMAGES.night.height },
-      dateModified: BUILD_DATE,
+      publisher: { "@id": SITE_URL + "/#consultation-center" },
+      dateModified: PAGE_UPDATED[opts.path],
       inLanguage: "ko-KR",
       ...(opts.crumbs ? { breadcrumb: { "@id": url + "#breadcrumb" } } : {}),
     },
+    // 독립 상담 안내 운영자. 사업주체·시공사가 아님을 설명에 밝힌다.
+    { "@type": "Organization", "@id": SITE_URL + "/#consultation-center", name: "해링턴마레 민간임대 상담센터", url: SITE_URL + "/", telephone: PHONE, description: "해링턴마레 민간임대 상담을 위한 독립 안내 운영자(사업주체의 공식 홈페이지 아님)" },
     {
       "@type": "ApartmentComplex",
       "@id": SITE_URL + "/#complex",

@@ -14,7 +14,7 @@ const results = [];
 const ok = (name, pass, detail = "") => { results.push({ name, pass, detail }); console.log(`${pass ? "PASS" : "FAIL"}  ${name}${detail ? "  — " + detail : ""}`); };
 
 // 1) robots / sitemap
-for (const [p, type, must] of [["/robots.txt", "text/plain", ["User-Agent: Yeti", "User-Agent: Googlebot", "User-Agent: Bingbot", "User-Agent: OAI-SearchBot", "Sitemap:"]], ["/sitemap.xml", "application/xml", ["<urlset", "<loc>"]]]) {
+for (const [p, type, must] of [["/robots.txt", "text/plain", ["User-Agent: Yeti", "User-Agent: Googlebot", "User-Agent: Bingbot", "User-Agent: OAI-SearchBot", "User-Agent: ChatGPT-User", "User-Agent: PerplexityBot", "User-Agent: Claude-SearchBot", "Sitemap:"]], ["/sitemap.xml", "application/xml", ["<urlset", "<loc>"]]]) {
   const r = await fetch(BASE + p);
   const t = await r.text();
   ok(`${p} 200`, r.status === 200, String(r.status));
@@ -26,7 +26,7 @@ const sm = await (await fetch(BASE + "/sitemap.xml")).text();
 const sitemapUrls = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => rel(new URL(m[1]).pathname));
 
 const pages = [...new Set([...sitemapUrls, "/privacy/"])];
-ok("sitemap has exactly 8 URLs", sitemapUrls.length === 8, sitemapUrls.join(" "));
+ok("sitemap has exactly 10 URLs", sitemapUrls.length === 10, sitemapUrls.join(" "));
 ok("sitemap excludes removed pages", !sitemapUrls.some((u) => /market-price|deposit-loan/.test(u)));
 const smHost = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).origin);
 ok("sitemap uses one host", new Set(smHost).size === 1, [...new Set(smHost)].join(","));
@@ -98,7 +98,7 @@ for (const p of pages) {
   ok(`[${p}] OG + Twitter`, info.og && info.tw);
   ok(`[${p}] JSON-LD WebSite/WebPage${p !== "/" ? "/Breadcrumb" : ""}`, info.ld.includes("WebSite") && info.ld.includes("WebPage") && (p === "/" || info.ld.includes("BreadcrumbList")) && !info.ld.includes("INVALID"), info.ld.join(","));
   ok(`[${p}] all images have alt + size`, info.noAlt === 0 && info.imgNoSize === 0);
-  if (p === "/" || p === "/faq/") ok(`[${p}] FAQPage JSON-LD`, info.ld.includes("FAQPage"));
+  if (p === "/" || p === "/faq/" || p.startsWith("/guide/")) ok(`[${p}] FAQPage JSON-LD`, info.ld.includes("FAQPage"));
   if (p === "/faq/") ok(`[${p}] FAQ ≥ 10`, (await page.locator(".faq details").count()) >= 10);
   console.log(`      robots=${info.robots} indexable=${indexable}`);
   if (process.env.EXPECT_INDEX === "1" && p !== "/privacy/") ok(`[${p}] indexable (no noindex)`, indexable, info.robots);
