@@ -9,7 +9,7 @@ import LeadForm from "@/components/LeadForm";
 const path = "/";
 const title = "해링턴마레 민간임대 | 우암 해링턴마레 임대아파트 방문예약";
 const description =
-  "부산 남구 우암동 해링턴마레 민간임대 39·49타입 평면과 신청 자격, 계약 절차를 확인하고 방문 상담을 예약하세요. 대표번호 1555-2567 · 매일 09:00~21:00.";
+  "부산 남구 우암동 해링턴마레 민간임대 39·49타입 평면, 신청 자격, 계약 절차 및 방문예약 안내. 상담 1555-2567.";
 
 export const metadata = pageMetadata({ path, title, description });
 
